@@ -1,12 +1,16 @@
 {
   "dates": {
     "20261217": "BOOKABLE",
-    "20261218": "BOOKABLE"
+    "20261218": "BOOKABLE",
+    "20261219": "BOOKABLE",
+    "20261220": "BOOKABLE"
   },
-  "last_run": "2026-12-09T19:22:06Z",
+  "last_run": "2026-12-09T20:02:18Z",
   "last_success": {
-    "20261217": "2026-12-09T19:22:06Z",
-    "20261218": "2026-12-09T19:22:06Z"
+    "20261217": "2026-12-09T20:01:18Z",
+    "20261218": "2026-12-09T20:01:18Z",
+    "20261219": "2026-12-09T20:01:18Z",
+    "20261220": "2026-12-09T20:02:18Z"
   },
   "notified": {},
   "seats": {},
@@ -31,7 +35,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "123730",
@@ -60,7 +64,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "123731",
@@ -89,7 +93,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "123733",
@@ -108,7 +112,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "VIP SCREEN",
       "session_id": "123913",
@@ -127,7 +131,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "Infinity Vision 2D",
       "session_id": "259085",
@@ -146,7 +150,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259087",
@@ -165,7 +169,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259348",
@@ -184,12 +188,50 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "Infinity Vision 2D",
       "session_id": "259349",
       "time": "11:10 AM",
       "time_code": "1110",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259350|20261219": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:01:18Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "259350",
+      "time": "08:00 AM",
+      "time_code": "0800",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259351|20261220": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:02:18Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "259351",
+      "time": "08:00 AM",
+      "time_code": "0800",
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN"
     },
@@ -203,7 +245,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259854",
@@ -222,10 +264,48 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "",
       "session_id": "260071",
+      "time": "08:10 AM",
+      "time_code": "0810",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|260072|20261219": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "2"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:01:18Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "260072",
+      "time": "08:10 AM",
+      "time_code": "0810",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|260074|20261220": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:02:18Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "260074",
       "time": "08:10 AM",
       "time_code": "0810",
       "venue": "Prasads Multiplex: Hyderabad",

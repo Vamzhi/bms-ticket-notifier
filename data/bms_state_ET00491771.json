@@ -1,12 +1,16 @@
 {
   "dates": {
     "20261217": "BOOKABLE",
-    "20261218": "BOOKABLE"
+    "20261218": "BOOKABLE",
+    "20261219": "BOOKABLE",
+    "20261220": "BOOKABLE"
   },
-  "last_run": "2026-12-09T19:22:06Z",
+  "last_run": "2026-12-09T20:01:18Z",
   "last_success": {
-    "20261217": "2026-12-09T19:22:06Z",
-    "20261218": "2026-12-09T19:22:06Z"
+    "20261217": "2026-12-09T20:01:18Z",
+    "20261218": "2026-12-09T20:01:18Z",
+    "20261219": "2026-12-09T20:01:18Z",
+    "20261220": "2026-12-09T20:00:18Z"
   },
   "notified": {},
   "seats": {},
@@ -21,7 +25,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259257",
@@ -40,7 +44,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259260",
@@ -59,12 +63,88 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T20:01:18Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259271",
       "time": "08:20 PM",
       "time_code": "2020",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259425|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:01:18Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259425",
+      "time": "11:05 AM",
+      "time_code": "1105",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259427|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:01:18Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259427",
+      "time": "05:20 PM",
+      "time_code": "1720",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259431|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:00:18Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259431",
+      "time": "11:05 AM",
+      "time_code": "1105",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259433|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:59:18Z",
+          "status": "1"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T19:59:18Z",
+      "last_seen": "2026-12-09T20:00:18Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259433",
+      "time": "05:20 PM",
+      "time_code": "1720",
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN"
     }
