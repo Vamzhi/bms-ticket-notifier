@@ -17,6 +17,9 @@ No paid APIs, hosting or databases are used. You need Python, `requests`, GitHub
 | 4 | Tickets back (sold out → available) | `🔥 TICKETS BACK: ALLU CINEMAS` | 5 | fire, seat | Active |
 | 5 | Fast filling (available → filling fast / almost full) | `⚡ FAST FILLING: ALLU CINEMAS` | 3 | zap | Active |
 | – | Bookings open for a date | `📅 BOOKINGS OPEN: Thu, 17 Dec 2026` | 5 | date | Active |
+| – | Monitor not checking (every check failed for 15 min, e.g. BookMyShow blocking) | `⚠️ MONITOR NOT CHECKING: <movie>` | 5 | warning | Active. Repeats every 2 h while it lasts |
+| – | Monitor working again | `✅ MONITOR BACK: <movie>` | 4 | white_check_mark | Active |
+| – | Daily "still running" check-in (first check after 09:00 IST) | `💚 Monitor running: <movie>` | 2 | green_heart | Active. If it stops arriving, the schedule has stopped |
 | – | Sold out / more availability | `🔴 SOLD OUT` / `🟢 MORE AVAILABILITY` | 3 / 4 | no_entry / green_circle | Active |
 
 Each alert links to the show's BookMyShow seat-layout page. If the alert isn't tied to one show, it links to the movie page.
@@ -123,6 +126,8 @@ Go to **Settings → Secrets and variables → Actions → Variables → New rep
 | `FAST_FILLING_LEVEL` | no | `2` | `2` alerts on a drop to FILLING FAST or ALMOST FULL. `1` alerts only on a drop to ALMOST FULL. |
 | `AUTO_OPEN` | no | `false` | see [Auto-open](#auto-open) |
 | `NTFY_SERVER` | no | `https://ntfy.sh` | for self-hosted ntfy |
+| `LOOP_COUNT` | no | `5` (workflow) | Checks per GitHub run (1–10). `5` with `LOOP_INTERVAL=60` gives about one check a minute. Set `1` if BookMyShow starts blocking (one check per run, about every 5 min). If every movie fails 2 checks in a row, the rest of the run is skipped. |
+| `LOOP_INTERVAL` | no | `60` | Seconds between checks within one run (10–600) |
 | `DRY_RUN` | no | `false` | `true` logs notifications without sending them |
 
 ## 6. Running the workflow

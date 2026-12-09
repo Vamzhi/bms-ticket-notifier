@@ -16,12 +16,14 @@ from __future__ import annotations
 import logging
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Callable
 
 from config import ConfigError, Settings, _int, load_dotenv
 from models import Event, ShowInfo
+from monitors.health import check_health, load_health, mark_sent, save_health
 from monitors.availability_monitor import detect_availability, detect_date_open
 from monitors.screen_monitor import detect_new_screens
 from monitors.seat_monitor import SeatProvider, UnavailableSeatProvider, run_seat_monitor
@@ -188,28 +190,59 @@ def main() -> int:
 
 def run_loop(movies: list[Settings], count: int, interval: int, *,
              sleep: Callable[[float], None] = time.sleep,
-             clock: Callable[[], float] = time.monotonic, **run_kwargs: Any) -> int:
-    """Run ``count`` passes, starting ``interval`` seconds apart. Returns the worst code."""
+             clock: Callable[[], float] = time.monotonic,
+             health_path: Path | None = None, **run_kwargs: Any) -> int:
+    """Run ``count`` checks, starting ``interval`` seconds apart. Returns the worst code.
+
+    If two checks in a row fail for every movie (BookMyShow refusing requests),
+    the rest of this run is skipped instead of hammering the site; the next
+    scheduled run tries again.
+    """
+    if health_path is None and movies:
+        health_path = movies[0].state_file.parent / "bms_state_health.json"
+    health = load_health(health_path) if health_path else {}
     start = clock()
     worst = 0
+    refused_in_a_row = 0
     for i in range(count):
         if i:
             sleep(max(0.0, start + i * interval - clock()))
         if count > 1:
             log.info("── Check %d of %d ──", i + 1, count)
-        worst = max(worst, run_movies(movies, **dict(run_kwargs)))
+        check = run_movies(movies, health=health, **dict(run_kwargs))
+        worst = max(worst, check.code)
+        if health_path:
+            try:
+                save_health(health_path, health)
+            except OSError as exc:
+                log.warning("Could not save health file: %s", type(exc).__name__)
+        refused_in_a_row = refused_in_a_row + 1 if check.all_failed else 0
+        if refused_in_a_row >= 2 and i + 1 < count:
+            log.warning("Every movie failed %d checks in a row; skipping the remaining "
+                        "checks in this run. The next scheduled run will try again.",
+                        refused_in_a_row)
+            break
     return worst
 
 
-def run_movies(movies: list[Settings], **run_kwargs: Any) -> int:
-    """Run one pass per movie. A failing movie never stops the others.
+@dataclass
+class CheckResult:
+    code: int = 0
+    all_failed: bool = False  # no movie got any date this check
 
-    Returns the worst exit code. ``run_kwargs`` may hold ``make_fetcher`` /
-    ``make_notifier`` factories (tests) plus extra keyword args for ``run``.
+
+def run_movies(movies: list[Settings], health: dict[str, Any] | None = None,
+               **run_kwargs: Any) -> CheckResult:
+    """Run one check per movie. A failing movie never stops the others.
+
+    ``run_kwargs`` may hold ``make_fetcher`` / ``make_notifier`` factories
+    (tests) plus extra keyword args for ``run`` (e.g. ``now``).
     """
     fetcher_factory = run_kwargs.pop("make_fetcher", make_fetcher)
     notifier_factory = run_kwargs.pop("make_notifier", make_notifier)
-    worst = 0
+    now = run_kwargs.get("now") or utc_now()
+    run_kwargs["now"] = now
+    out = CheckResult(all_failed=bool(movies))
     for settings in movies:
         log.info("BMS-Seat-Monitor | movie=%s event=%s city=%s dates=%s theatres=%s "
                  "times=%s state=%s%s",
@@ -217,15 +250,37 @@ def run_movies(movies: list[Settings], **run_kwargs: Any) -> int:
                  settings.dates, [t.label for t in settings.theatres],
                  settings.time_periods, settings.state_file.name,
                  " | DRY RUN" if settings.dry_run else "")
+        notifier = notifier_factory(settings)
+        ok = False
         try:
-            code = run(settings, fetcher=fetcher_factory(settings),
-                       notifier=notifier_factory(settings),
-                       state_manager=StateManager(settings.state_file), **run_kwargs).exit_code
+            result = run(settings, fetcher=fetcher_factory(settings), notifier=notifier,
+                         state_manager=StateManager(settings.state_file), **run_kwargs)
+            code, ok = result.exit_code, bool(result.ok_dates)
         except Exception:  # one movie must never stop the others
             log.exception("Monitoring %s failed", settings.event_code)
             code = 1
-        worst = max(worst, code)
-    return worst
+        out.code = max(out.code, code)
+        out.all_failed = out.all_failed and not ok
+        if health is not None:
+            _health_alerts(health, settings, notifier, ok, now)
+    return out
+
+
+def _health_alerts(health: dict[str, Any], settings: Settings, notifier: NtfyNotifier,
+                   ok: bool, now: datetime) -> None:
+    movie = notifier.movie_label or settings.movie_slug or settings.event_code
+    events = check_health(health, settings.event_code, movie, ok, now)
+    if not events:
+        return
+    for ev in events:
+        log.info("HEALTH %s: %s", ev.kind, ev.title)
+    try:
+        # Health titles already name the movie; don't append it twice.
+        sent = replace(notifier, label_titles=False).send(events)
+    except Exception:
+        log.exception("Sending health alert failed")
+        return
+    mark_sent(health, settings.event_code, sent, now)
 
 
 if __name__ == "__main__":

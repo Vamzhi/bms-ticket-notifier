@@ -5,3 +5,4 @@ venv/
 .pytest_cache/
 .env
 .bms_state.*.tmp
+data/*.tmp

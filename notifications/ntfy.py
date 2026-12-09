@@ -32,6 +32,9 @@ PRIORITY: dict[str, int] = {
     "new_show": 3,
     "filling": 3,
     "sold_out": 3,
+    "blocked": 5,
+    "recovered": 4,
+    "heartbeat": 2,
 }
 
 TAGS: dict[str, list[str]] = {
@@ -43,11 +46,14 @@ TAGS: dict[str, list[str]] = {
     "sold_out": ["no_entry"],
     "improved": ["green_circle"],
     "date_open": ["date"],
+    "blocked": ["warning"],
+    "recovered": ["white_check_mark"],
+    "heartbeat": ["green_heart"],
 }
 
 # Higher-value alerts are sent first when the per-run limit is reached.
-ORDER = ["seat_unlock", "back", "date_open", "new_screen", "improved",
-         "new_show", "filling", "sold_out"]
+ORDER = ["blocked", "seat_unlock", "back", "date_open", "new_screen", "improved",
+         "new_show", "filling", "sold_out", "recovered", "heartbeat"]
 
 
 def mask(value: str) -> str:
