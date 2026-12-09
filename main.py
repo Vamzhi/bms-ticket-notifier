@@ -1,4 +1,8 @@
-"""BMS-Seat-Monitor: one monitoring pass (run by GitHub Actions every 5 min).
+"""BMS-Seat-Monitor: monitoring passes (run by GitHub Actions every 5 min).
+
+Each GitHub run does LOOP_COUNT passes (default 1) spaced LOOP_INTERVAL
+seconds apart (default 60), so checks happen about every minute even though
+GitHub's shortest schedule is 5 minutes.
 
 Fetch each configured date → filter (theatre, time period, screen) → detect
 changes against data/bms_state.json → notify via ntfy → save state.
@@ -11,11 +15,12 @@ from __future__ import annotations
 
 import logging
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Callable
 
-from config import ConfigError, Settings, load_dotenv
+from config import ConfigError, Settings, _int, load_dotenv
 from models import Event, ShowInfo
 from monitors.availability_monitor import detect_availability, detect_date_open
 from monitors.screen_monitor import detect_new_screens
@@ -168,12 +173,32 @@ def main() -> int:
         except (AttributeError, ValueError):
             pass
     load_dotenv()
+    import os
     try:
         movies = Settings.from_env().movies()
+        count = _int(os.environ.get("LOOP_COUNT"), 1, "LOOP_COUNT")
+        interval = _int(os.environ.get("LOOP_INTERVAL"), 60, "LOOP_INTERVAL")
+        if not 1 <= count <= 10 or not 10 <= interval <= 600:
+            raise ConfigError("LOOP_COUNT must be 1-10 and LOOP_INTERVAL 10-600 seconds")
     except ConfigError as exc:
         log.error("Configuration error: %s", exc)
         return 2
-    return run_movies(movies)
+    return run_loop(movies, count, interval)
+
+
+def run_loop(movies: list[Settings], count: int, interval: int, *,
+             sleep: Callable[[float], None] = time.sleep,
+             clock: Callable[[], float] = time.monotonic, **run_kwargs: Any) -> int:
+    """Run ``count`` passes, starting ``interval`` seconds apart. Returns the worst code."""
+    start = clock()
+    worst = 0
+    for i in range(count):
+        if i:
+            sleep(max(0.0, start + i * interval - clock()))
+        if count > 1:
+            log.info("── Check %d of %d ──", i + 1, count)
+        worst = max(worst, run_movies(movies, **dict(run_kwargs)))
+    return worst
 
 
 def run_movies(movies: list[Settings], **run_kwargs: Any) -> int:

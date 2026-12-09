@@ -107,3 +107,24 @@ def test_run_movies_isolated_state_and_failures(tmp_path):
     kw["now"] = T0 + timedelta(minutes=5)
     assert run_movies(movies, **kw) == 1
     assert movies[1].state_file.read_text(encoding="utf-8") != dune_before  # last_run moved
+
+
+def test_run_loop_spaces_checks_and_reports_worst(monkeypatch):
+    import main
+    calls, sleeps, t = [], [], [0.0]
+    codes = iter([0, 1, 0])
+
+    def fake_run_movies(movies, **kw):
+        calls.append(t[0])
+        t[0] += 2  # each pass takes 2 s
+        return next(codes)
+
+    def fake_sleep(s):
+        sleeps.append(s)
+        t[0] += s
+
+    monkeypatch.setattr(main, "run_movies", fake_run_movies)
+    code = main.run_loop([], 3, 60, sleep=fake_sleep, clock=lambda: t[0])
+    assert calls == [0, 60, 120]  # fixed 60 s spacing, no drift
+    assert sleeps == [58, 58]
+    assert code == 1

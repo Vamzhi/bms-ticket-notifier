@@ -17,7 +17,8 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # 5 checks 1 minute apart take ~4-5 min; leave headroom.
+    timeout-minutes: 9
 
     steps:
       - name: Checkout
@@ -46,6 +47,9 @@ jobs:
           FAST_FILLING_LEVEL: ${{ vars.FAST_FILLING_LEVEL }}
           AUTO_OPEN: ${{ vars.AUTO_OPEN }}
           DRY_RUN: ${{ vars.DRY_RUN }}
+          # 5 checks per run, 60 s apart: about one check a minute.
+          LOOP_COUNT: ${{ vars.LOOP_COUNT || '5' }}
+          LOOP_INTERVAL: ${{ vars.LOOP_INTERVAL || '60' }}
         run: python main.py
 
       - name: Commit updated state
