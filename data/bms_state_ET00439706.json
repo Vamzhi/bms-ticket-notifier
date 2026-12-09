@@ -1,0 +1,262 @@
+{
+  "dates": {
+    "20261217": "BOOKABLE",
+    "20261218": "BOOKABLE"
+  },
+  "last_run": "2026-12-09T19:22:06Z",
+  "last_success": {
+    "20261217": "2026-12-09T19:22:06Z",
+    "20261218": "2026-12-09T19:22:06Z"
+  },
+  "notified": {},
+  "seats": {},
+  "shows": {
+    "AMBH|123730|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
+      "session_id": "123730",
+      "time": "12:40 PM",
+      "time_code": "1240",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|123731|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
+      "session_id": "123731",
+      "time": "03:50 PM",
+      "time_code": "1550",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|123733|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
+      "session_id": "123733",
+      "time": "10:05 PM",
+      "time_code": "2205",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|123913|20261217": {
+      "categories": {
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "VIP SCREEN",
+      "session_id": "123913",
+      "time": "07:00 AM",
+      "time_code": "0700",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "PRHN|259085|20261217": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "Infinity Vision 2D",
+      "session_id": "259085",
+      "time": "08:15 AM",
+      "time_code": "0815",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259087|20261217": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "259087",
+      "time": "08:00 AM",
+      "time_code": "0800",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259348|20261218": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "1"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "259348",
+      "time": "08:00 AM",
+      "time_code": "0800",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259349|20261217": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "1"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "Infinity Vision 2D",
+      "session_id": "259349",
+      "time": "11:10 AM",
+      "time_code": "1110",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259854|20261217": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "259854",
+      "time": "10:55 AM",
+      "time_code": "1055",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|260071|20261218": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "2"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "",
+      "session_id": "260071",
+      "time": "08:10 AM",
+      "time_code": "0810",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    }
+  },
+  "venues": {
+    "AMBH": {
+      "first_seen": "2026-12-09T19:22:06Z",
+      "name": "AMB Cinemas: Gachibowli",
+      "screens": {
+        "barco flagship laser dolby atmos": {
+          "first_seen": "2026-12-09T19:22:06Z",
+          "label": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+        },
+        "vip screen": {
+          "first_seen": "2026-12-09T19:22:06Z",
+          "label": "VIP SCREEN"
+        }
+      }
+    },
+    "PRHN": {
+      "first_seen": "2026-12-09T19:22:06Z",
+      "name": "Prasads Multiplex: Hyderabad",
+      "screens": {
+        "infinity vision 2d": {
+          "first_seen": "2026-12-09T19:22:06Z",
+          "label": "Infinity Vision 2D"
+        }
+      }
+    }
+  },
+  "version": 1
+}

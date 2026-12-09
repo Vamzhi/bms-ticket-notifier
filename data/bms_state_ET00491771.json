@@ -1,0 +1,85 @@
+{
+  "dates": {
+    "20261217": "BOOKABLE",
+    "20261218": "BOOKABLE"
+  },
+  "last_run": "2026-12-09T19:22:06Z",
+  "last_success": {
+    "20261217": "2026-12-09T19:22:06Z",
+    "20261218": "2026-12-09T19:22:06Z"
+  },
+  "notified": {},
+  "seats": {},
+  "shows": {
+    "PRHN|259257|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "1"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259257",
+      "time": "11:05 AM",
+      "time_code": "1105",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259260|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "1"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259260",
+      "time": "05:20 PM",
+      "time_code": "1720",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259271|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T19:22:06Z",
+          "status": "1"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T19:22:06Z",
+      "last_seen": "2026-12-09T19:22:06Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259271",
+      "time": "08:20 PM",
+      "time_code": "2020",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    }
+  },
+  "venues": {
+    "PRHN": {
+      "first_seen": "2026-12-09T19:22:06Z",
+      "name": "Prasads Multiplex: Hyderabad",
+      "screens": {
+        "pcx screen": {
+          "first_seen": "2026-12-09T19:22:06Z",
+          "label": "PCX Screen"
+        }
+      }
+    }
+  },
+  "version": 1
+}
