@@ -126,7 +126,7 @@ Go to **Settings → Secrets and variables → Actions → Variables → New rep
 | `FAST_FILLING_LEVEL` | no | `2` | `2` alerts on a drop to FILLING FAST or ALMOST FULL. `1` alerts only on a drop to ALMOST FULL. |
 | `AUTO_OPEN` | no | `false` | see [Auto-open](#auto-open) |
 | `NTFY_SERVER` | no | `https://ntfy.sh` | for self-hosted ntfy |
-| `LOOP_COUNT` | no | `5` (workflow) | Checks per GitHub run (1–10). `5` with `LOOP_INTERVAL=60` gives about one check a minute. Set `1` if BookMyShow starts blocking (one check per run, about every 5 min). If every movie fails 2 checks in a row, the rest of the run is skipped. |
+| `LOOP_COUNT` | no | `1` (workflow) | Checks per GitHub run (1–10). Keep `1`. Several checks per run all come from one runner IP, and BookMyShow blocked that after about 3 one-minute checks. If every movie fails 2 checks in a row, the rest of the run is skipped. |
 | `LOOP_INTERVAL` | no | `60` | Seconds between checks within one run (10–600) |
 | `DRY_RUN` | no | `false` | `true` logs notifications without sending them |
 

@@ -118,7 +118,8 @@ def test_run_loop_spaces_checks_and_reports_worst(monkeypatch):
     def fake_run_movies(movies, health=None, **kw):
         calls.append(t[0])
         t[0] += 2  # each pass takes 2 s
-        return main.CheckResult(code=next(codes))
+        c = next(codes)
+        return main.CheckResult(code=c, all_failed=bool(c))
 
     def fake_sleep(s):
         sleeps.append(s)
@@ -128,4 +129,4 @@ def test_run_loop_spaces_checks_and_reports_worst(monkeypatch):
     code = main.run_loop([], 3, 60, sleep=fake_sleep, clock=lambda: t[0], health_path=None)
     assert calls == [0, 60, 120]  # fixed 60 s spacing, no drift
     assert sleeps == [58, 58]
-    assert code == 1
+    assert code == 0  # one check failed, others worked: not a failed run

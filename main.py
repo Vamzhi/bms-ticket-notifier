@@ -49,12 +49,23 @@ class RunResult:
     suppressed: int = 0
 
 
+# Minimum gap between BookMyShow requests, so a check is not a burst.
+REQUEST_GAP_SECONDS = 2.0
+_last_request = [0.0]
+
+
 def make_fetcher(settings: Settings) -> Fetcher:
     region_code, region_slug, lat, lon, geohash = bms.resolve_region(settings.region_slug)
 
     def fetch(date_code: str) -> dict[str, Any] | None:
-        return bms.fetch_bms(settings.event_code, date_code, region_code,
-                             region_slug, lat, lon, geohash)
+        wait = _last_request[0] + REQUEST_GAP_SECONDS - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return bms.fetch_bms(settings.event_code, date_code, region_code,
+                                 region_slug, lat, lon, geohash)
+        finally:
+            _last_request[0] = time.monotonic()
     return fetch
 
 
@@ -192,7 +203,11 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
              sleep: Callable[[float], None] = time.sleep,
              clock: Callable[[], float] = time.monotonic,
              health_path: Path | None = None, **run_kwargs: Any) -> int:
-    """Run ``count`` checks, starting ``interval`` seconds apart. Returns the worst code.
+    """Run ``count`` checks, starting ``interval`` seconds apart.
+
+    Exit code 1 only when every check in the run failed for every movie (the
+    monitor saw nothing at all); partial failures are logged and covered by
+    the health alerts, so they don't mark the GitHub run as failed.
 
     If two checks in a row fail for every movie (BookMyShow refusing requests),
     the rest of this run is skipped instead of hammering the site; the next
@@ -202,7 +217,7 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
         health_path = movies[0].state_file.parent / "bms_state_health.json"
     health = load_health(health_path) if health_path else {}
     start = clock()
-    worst = 0
+    any_check_ok = False
     refused_in_a_row = 0
     for i in range(count):
         if i:
@@ -210,7 +225,7 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
         if count > 1:
             log.info("── Check %d of %d ──", i + 1, count)
         check = run_movies(movies, health=health, **dict(run_kwargs))
-        worst = max(worst, check.code)
+        any_check_ok = any_check_ok or not check.all_failed
         if health_path:
             try:
                 save_health(health_path, health)
@@ -222,7 +237,7 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
                         "checks in this run. The next scheduled run will try again.",
                         refused_in_a_row)
             break
-    return worst
+    return 0 if any_check_ok else 1
 
 
 @dataclass

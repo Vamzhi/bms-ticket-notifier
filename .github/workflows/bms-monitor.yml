@@ -17,7 +17,7 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    # 5 checks 1 minute apart take ~4-5 min; leave headroom.
+    # Enough for LOOP_COUNT up to 5 at 60 s apart.
     timeout-minutes: 9
 
     steps:
@@ -47,8 +47,9 @@ jobs:
           FAST_FILLING_LEVEL: ${{ vars.FAST_FILLING_LEVEL }}
           AUTO_OPEN: ${{ vars.AUTO_OPEN }}
           DRY_RUN: ${{ vars.DRY_RUN }}
-          # 5 checks per run, 60 s apart: about one check a minute.
-          LOOP_COUNT: ${{ vars.LOOP_COUNT || '5' }}
+          # One check per run (about every 5 min). Several checks per run come
+          # from the same runner IP, and BookMyShow blocked that after ~3 min.
+          LOOP_COUNT: ${{ vars.LOOP_COUNT || '1' }}
           LOOP_INTERVAL: ${{ vars.LOOP_INTERVAL || '60' }}
         run: python main.py
 
