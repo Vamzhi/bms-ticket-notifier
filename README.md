@@ -1,0 +1,222 @@
+# BMS-Seat-Monitor
+
+A free BookMyShow monitor for **ALLU Cinemas**, **Prasads**, **AMB Cinemas** and **ART Cinemas** (Hyderabad). It checks
+**17 and 18 December 2026** across **morning, afternoon, evening and night** shows and
+sends alerts to your phone through **ntfy**. It runs on **GitHub Actions** every 5 minutes
+and saves its history in the repository (`data/bms_state.json`).
+
+No paid APIs, hosting or databases are used. You need Python, `requests`, GitHub Actions and ntfy.sh.
+
+## What it detects
+
+| # | Alert | Example title | ntfy priority | Tags | Status |
+|---|---|---|---|---|---|
+| 1 | Individual seats unblocked | `🔥 3 SEATS UNBLOCKED: AMB CINEMAS` | 5 | fire, seat | **Ready, but inactive.** No authorized seat data source exists yet (see [Limitations](#known-limitations)) |
+| 2 | New screen | `🆕 NEW SCREEN OPENED: PRASADS` | 4 | movie, new | Active. Works only when BMS exposes a screen name |
+| 3 | New showtime | `🆕 NEW SHOW AVAILABLE` | 3 | movie | Active |
+| 4 | Tickets back (sold out → available) | `🔥 TICKETS BACK: ALLU CINEMAS` | 5 | fire, seat | Active |
+| 5 | Fast filling (available → filling fast / almost full) | `⚡ FAST FILLING: ALLU CINEMAS` | 3 | zap | Active |
+| – | Bookings open for a date | `📅 BOOKINGS OPEN: Thu, 17 Dec 2026` | 5 | date | Active |
+| – | Sold out / more availability | `🔴 SOLD OUT` / `🟢 MORE AVAILABILITY` | 3 / 4 | no_entry / green_circle | Active |
+
+Each alert links to the show's BookMyShow seat-layout page. If the alert isn't tied to one show, it links to the movie page.
+
+### Data source
+The data comes from the BookMyShow showtimes API integration used and checked in the earlier
+`bms-ticket-notifier` project. Its endpoint, headers and parameters were copied over unchanged into
+`providers/bms_showtimes.py` (`fetch_bms`, `parse_shows`, `parse_dates`, `parse_movie_info`). For each
+price category, that API reports `availStatus`:
+
+| availStatus | Meaning |
+|---|---|
+| `0` | SOLD OUT |
+| `1` | ALMOST FULL |
+| `2` | FILLING FAST |
+| `3` | AVAILABLE |
+| anything else | UNKNOWN. **Never treated as available and never alerted on** |
+
+The monitor does not request seat-layout pages, and it never tries to get around a CAPTCHA, login, anti-bot check or rate limit.
+If BookMyShow refuses a request, the error is logged and that date is retried on the next run.
+
+---
+
+## 1. Installation (local)
+
+Requirements: Python **3.11+** and git.
+
+```bash
+git clone https://github.com/<you>/BMS-Seat-Monitor.git
+cd BMS-Seat-Monitor
+python -m venv .venv
+# Windows:  .venv\Scripts\activate      macOS/Linux:  source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+For local runs, create a `.env` file. It's git-ignored, and real environment variables override it:
+
+```dotenv
+BMS_URL=https://in.bookmyshow.com/movies/hyderabad/<movie-slug>/buytickets/ET00XXXXXX
+NTFY_TOPIC=bms-yourname-8f3k2q
+DRY_RUN=true
+```
+
+Run one pass:
+
+```bash
+python main.py          # exit 0 = ok, 1 = all dates failed / state unreadable, 2 = config error
+python -m pytest -v     # offline unit tests (no network)
+```
+
+With `DRY_RUN=true`, notifications are only printed, not sent.
+
+## 2. GitHub repository setup
+
+1. Create a new **private** repository on GitHub, e.g. `BMS-Seat-Monitor`.
+2. Push this project:
+   ```bash
+   git add .
+   git commit -m "Initial BMS-Seat-Monitor"
+   git branch -M main
+   git remote add origin https://github.com/<you>/BMS-Seat-Monitor.git
+   git push -u origin main
+   ```
+3. Go to **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
+   The workflow needs this to commit `data/bms_state.json`.
+
+## 3. ntfy on Android
+
+1. Install **ntfy** from Google Play or F-Droid.
+2. Pick a topic name that's hard to guess, e.g. `bms-yourname-8f3k2q`. Anyone who knows a public
+   topic name can read it, so treat the name like a password.
+3. In the app, tap **+**, enter the topic and leave the server as `https://ntfy.sh`, then tap **Subscribe**.
+4. Optional: for priority-5 alerts, open the topic's settings and enable **Instant delivery** and the
+   "max priority" sound or vibration.
+5. Test it from any computer:
+   ```bash
+   curl -d "Hello from BMS-Seat-Monitor" ntfy.sh/bms-yourname-8f3k2q
+   ```
+
+For a protected topic (an ntfy.sh account or a self-hosted server), create an access token and
+store it as the `NTFY_TOKEN` secret. It's sent as `Authorization: Bearer <token>`.
+
+## 4. GitHub Secrets
+
+Go to **Settings → Secrets and variables → Actions → Secrets → New repository secret**:
+
+| Secret | Required | Example |
+|---|---|---|
+| `NTFY_TOPIC` | yes | `bms-yourname-8f3k2q` |
+| `NTFY_TOKEN` | no | `tk_abc123...` (only for protected topics) |
+
+## 5. GitHub Variables
+
+Go to **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+
+| Variable | Required | Default | Example / notes |
+|---|---|---|---|
+| `BMS_URL` | **yes** | – | `https://in.bookmyshow.com/movies/hyderabad/<movie-slug>/buytickets/ET00XXXXXX`. Open the movie on BookMyShow, choose Hyderabad, click **Book tickets** and copy the URL. It must contain `/movies/hyderabad/` and the `ET…` code. |
+| `BMS_URLS` | no | – | Several movies at once, comma- or newline-separated, e.g. `https://in.bookmyshow.com/movies/hyderabad/avengers-doomsday/ET00439706,https://in.bookmyshow.com/movies/hyderabad/dune-part-three/ET00491771`. Overrides `BMS_URL`. Each movie gets its own state file `data/bms_state_<ET code>.json`, and alert titles end with ` · <movie name>`. A movie page URL works as well as a buytickets URL. |
+| `BMS_DATES` | no | `20261217,20261218` | `YYYYMMDD`, comma-separated |
+| `BMS_THEATRES` | no | `allu,prasads,amb,art` | `allu`, `prasad`/`prasads`, `amb` and `art` (matches "ART Cinema"/"ART Cinemas") are built-in aliases. Any other text is matched as a substring of the venue name. |
+| `BMS_TIME` | no | `morning,afternoon,evening,night` | morning 06:00–12:00, afternoon 12:00–16:00, evening 16:00–19:00, night 19:00–06:00 (includes after-midnight shows). `all` disables the filter. |
+| `BMS_SCREEN_FILTER` | no | `off` | `on` limits ALLU to Dolby Cinema or Screen 1 (the old project's rule). Prasads is never screen-filtered. |
+| `FAST_FILLING_LEVEL` | no | `2` | `2` alerts on a drop to FILLING FAST or ALMOST FULL. `1` alerts only on a drop to ALMOST FULL. |
+| `AUTO_OPEN` | no | `false` | see [Auto-open](#auto-open) |
+| `NTFY_SERVER` | no | `https://ntfy.sh` | for self-hosted ntfy |
+| `DRY_RUN` | no | `false` | `true` logs notifications without sending them |
+
+## 6. Running the workflow
+
+The workflow `.github/workflows/bms-monitor.yml`:
+- runs on `*/5 * * * *` and also has a manual **Run workflow** button
+- allows only one run at a time (`concurrency: bms-monitor`, no cancelling), so state updates never overlap
+- commits `data/bms_state.json` only when it changed, with `pull --rebase` and up to 3 push retries
+- carries on with the other date when one date's request fails
+
+**Manual run:** open the **Actions** tab, choose **BMS Seat Monitor**, click **Run workflow** and pick `main`.
+
+**First run:** the first successful run for each date only records a baseline, so no new-show or
+new-screen alerts are sent for shows that already exist. From the second run on, every change triggers an alert.
+To test notifications quickly, start with `DRY_RUN=true`, check the log, then remove the variable.
+
+## Auto-open
+
+There are two different things this could mean:
+
+- **Opening a URL when you tap the notification.** This always works. Every alert carries a `click`
+  URL, so tapping it opens the BookMyShow page whether `AUTO_OPEN` is on or off.
+- **Opening a browser on the phone automatically, with no tap.** A GitHub Actions runner cannot
+  control your phone, and ntfy has no server-side "open now" command. With `AUTO_OPEN=true` the
+  monitor adds an **Open BookMyShow** action button to each alert. If you really want it to open
+  without a tap, set it up on the phone: the ntfy Android app broadcasts the
+  `io.heckel.ntfy.MESSAGE_RECEIVED` intent, and an automation app (MacroDroid, Tasker) can catch it
+  and open the URL from the message.
+
+Notifications are delivered normally either way.
+
+## State: `data/bms_state.json`
+
+| Key | Contents |
+|---|---|
+| `venues` | each venue's name and full **screen history** (never erased) |
+| `shows` | `venueCode|sessionId|date` → time, screen, per-category price, status and `since` |
+| `dates` | date → `BOOKABLE` / `AVAILABLE` / `NOT_OPEN` |
+| `seats` | per-show seat snapshots (only filled once a seat provider exists) |
+| `notified` | event id → time sent (dedup; pruned after 7 days) |
+| `last_success` | date → last successful fetch (UTC) |
+
+With `BMS_URLS` (several movies) there is one such file per movie, `data/bms_state_<ET code>.json`, so dates, venues and baselines never mix between movies. If one movie's run fails, the others still run.
+
+Safety rules:
+- A date whose request fails is left untouched.
+- A show that disappears is only marked `missing_since`. If it comes back it is not "new", and it's pruned after 3 days.
+- If every date fails, the file isn't written at all. If the file is unreadable, the run stops instead of overwriting it.
+- The same alert id is not re-sent within 30 minutes. A transition that really happens again later (sold out → back → sold out → back) alerts each time.
+- Alerts are capped at 15 per run (most important first), plus one "N more" summary.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Configuration error: BMS_URL is not set` | Add the `BMS_URL` variable (section 5). |
+| `HTTP 403 for date …` | BookMyShow refused the automated request. The monitor does not bypass this. Earlier state is kept and the next run tries again. If it persists, GitHub's IP range may be blocked. Running locally (`python main.py`) shows whether it's IP-specific. |
+| `status=NOT_OPEN, 0 show(s)` | Bookings for that date haven't opened yet. You'll get `📅 BOOKINGS OPEN` and new-show alerts when they do. |
+| `0 show(s) at target theatres` while the date is open | Check the venue/screen lines in the log. If the venue name doesn't contain "allu"/"prasad", set `BMS_THEATRES` to a substring that matches. |
+| No new-screen alerts at Prasads | BMS often gives Prasads an empty `screenAttr` or only a format label. See the log line `screen='…'`. |
+| No notifications | Check the `NTFY_TOPIC` secret, that `DRY_RUN` isn't `true`, and the phone subscription. Look for `ntfy returned HTTP …` in the log. |
+| Push of state failed | Another commit landed at the same time. The next run retries. Check that workflow permissions are read/write. |
+| Runs start late | GitHub's scheduled runs are best-effort and can be delayed or skipped when GitHub is busy. |
+
+## Known limitations
+
+1. **No individual seat data (Feature 1).** The verified showtimes API exposes no seat IDs, rows,
+   numbers or seat counts. Automated requests to seat-layout pages returned **HTTP 403**, and this
+   project will not get around that. `monitors/seat_monitor.py` is finished and unit-tested: it detects
+   BLOCKED/UNAVAILABLE → AVAILABLE changes, groups seats by row (`Row D (11,12,13)`) and alerts again
+   when a seat re-locks and unlocks. To turn it on, you need an **official or authorized** data source.
+   Implement `SeatProvider.fetch(show) -> {seat_id: Seat(...)}` and pass it to `main.run(seat_provider=...)`.
+   No seat data is ever simulated.
+2. **Screens.** The only screen information is `screenAttr`/`attributes`. For some venues that's
+   empty or a format label (e.g. "Infinity Vision 2D"), so a new format label can show up as a "new screen".
+3. **Show-level status is coarse.** There are only four `availStatus` levels, so the monitor never claims an exact number of seats.
+4. **API changes.** The integration relies on BookMyShow's current (undocumented) response shape. If it changes,
+   the parser finds no shows and the log shows `0 show(s)`. Existing state is not erased.
+5. **GitHub limits.** Free GitHub Actions minutes are unlimited for public repositories and capped for
+   private ones (each run takes about 20–30 s). Every state change makes a commit.
+
+## Project layout
+
+```
+main.py                     one monitoring pass (orchestration)
+config.py                   settings from env / GitHub Variables
+models.py                   dataclasses
+providers/bms_showtimes.py  ported, verified BMS showtimes integration
+monitors/show_monitor.py    filters + new showtimes
+monitors/screen_monitor.py  new screens
+monitors/availability_monitor.py  tickets back / sold out / fast filling / dates opening
+monitors/seat_monitor.py    seat unlock engine + SeatProvider interface
+notifications/ntfy.py       ntfy JSON publishing
+storage/state_manager.py    persistent state
+data/bms_state.json         state (committed by the workflow)
+tests/                      offline tests; tests/fixtures/showtimes_sample.json is SYNTHETIC
+```

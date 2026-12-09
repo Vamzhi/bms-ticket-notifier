@@ -1,0 +1,73 @@
+name: BMS Seat Monitor
+
+on:
+  schedule:
+    # Every 5 minutes (GitHub's minimum; scheduled runs can start late or be skipped under load)
+    - cron: '*/5 * * * *'
+  workflow_dispatch:  # "Run workflow" button
+
+# One run at a time: runs would otherwise race on data/bms_state.json.
+concurrency:
+  group: bms-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run monitor
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          BMS_URL: ${{ vars.BMS_URL }}
+          BMS_URLS: ${{ vars.BMS_URLS }}
+          BMS_DATES: ${{ vars.BMS_DATES }}
+          BMS_THEATRES: ${{ vars.BMS_THEATRES }}
+          BMS_TIME: ${{ vars.BMS_TIME }}
+          BMS_SCREEN_FILTER: ${{ vars.BMS_SCREEN_FILTER }}
+          FAST_FILLING_LEVEL: ${{ vars.FAST_FILLING_LEVEL }}
+          AUTO_OPEN: ${{ vars.AUTO_OPEN }}
+          DRY_RUN: ${{ vars.DRY_RUN }}
+        run: python main.py
+
+      - name: Commit updated state
+        # Runs even if the monitor exited non-zero, so partial progress is kept.
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/bms_state*.json
+          if git diff --cached --quiet; then
+            echo "State unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: update bms_state.json [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "State pushed."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          echo "Could not push state after 3 attempts."
+          exit 1

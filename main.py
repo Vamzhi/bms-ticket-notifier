@@ -1,0 +1,207 @@
+"""BMS-Seat-Monitor: one monitoring pass (run by GitHub Actions every 5 min).
+
+Fetch each configured date → filter (theatre, time period, screen) → detect
+changes against data/bms_state.json → notify via ntfy → save state.
+
+Exit codes: 0 ok (some dates may have failed), 1 every date failed or state
+file unreadable, 2 configuration error.
+"""
+
+from __future__ import annotations
+
+import logging
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Any, Callable
+
+from config import ConfigError, Settings, load_dotenv
+from models import Event, ShowInfo
+from monitors.availability_monitor import detect_availability, detect_date_open
+from monitors.screen_monitor import detect_new_screens
+from monitors.seat_monitor import SeatProvider, UnavailableSeatProvider, run_seat_monitor
+from monitors.show_monitor import assign_date, detect_new_shows, filter_shows
+from notifications.ntfy import NtfyNotifier
+from providers import bms_showtimes as bms
+from storage.state_manager import (
+    StateCorruptError, StateManager, apply_date_snapshot, is_baseline,
+    is_duplicate, iso, prune, record_notified, utc_now)
+
+log = logging.getLogger("bms_monitor")
+
+Fetcher = Callable[[str], "dict[str, Any] | None"]
+
+
+@dataclass
+class RunResult:
+    exit_code: int = 0
+    ok_dates: list[str] = field(default_factory=list)
+    failed_dates: list[str] = field(default_factory=list)
+    events: list[Event] = field(default_factory=list)
+    sent: list[Event] = field(default_factory=list)
+    suppressed: int = 0
+
+
+def make_fetcher(settings: Settings) -> Fetcher:
+    region_code, region_slug, lat, lon, geohash = bms.resolve_region(settings.region_slug)
+
+    def fetch(date_code: str) -> dict[str, Any] | None:
+        return bms.fetch_bms(settings.event_code, date_code, region_code,
+                             region_slug, lat, lon, geohash)
+    return fetch
+
+
+def make_notifier(settings: Settings) -> NtfyNotifier:
+    return NtfyNotifier(
+        server=settings.ntfy_server, topic=settings.ntfy_topic,
+        token=settings.ntfy_token, auto_open=settings.auto_open,
+        dry_run=settings.dry_run, bms_url=settings.bms_url,
+        region_slug=settings.region_slug, event_code=settings.event_code,
+        limit=settings.push_limit, label_titles=settings.multi_movie,
+        movie_label=settings.movie_slug)
+
+
+def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
+        state_manager: StateManager, seat_provider: SeatProvider | None = None,
+        now: datetime | None = None) -> RunResult:
+    now = now or utc_now()
+    seat_provider = seat_provider or UnavailableSeatProvider()
+    result = RunResult()
+
+    try:
+        state = state_manager.load()
+    except StateCorruptError as exc:
+        log.error("%s. Refusing to overwrite it; fix or restore it from git history.", exc)
+        result.exit_code = 1
+        return result
+
+    movie = ""
+    all_events: list[Event] = []
+    for date_code in settings.dates:
+        try:
+            data = fetcher(date_code)
+        except Exception as exc:  # one date must never stop the others
+            log.error("Fetch for %s raised %s", date_code, type(exc).__name__)
+            data = None
+        if not data or not isinstance(data, dict):
+            log.warning("No data for %s: previous state kept unchanged", date_code)
+            result.failed_dates.append(date_code)
+            continue
+        try:
+            info = bms.parse_movie_info(data)
+            if not movie and info.get("name") != "Unknown Movie":
+                movie = info["name"]
+            date_status = {d.date_code: d.status for d in bms.parse_dates(data)}.get(date_code)
+            parsed = bms.parse_shows(data)
+            shows = filter_shows(assign_date(parsed, date_code, date_status), settings)
+        except Exception as exc:  # unexpected response shape
+            log.error("Could not parse response for %s (%s): previous state kept",
+                      date_code, type(exc).__name__)
+            result.failed_dates.append(date_code)
+            continue
+
+        baseline = is_baseline(state, date_code)
+        log.info("%s: status=%s, %d show(s) at target theatres%s", date_code,
+                 date_status or "not listed", len(shows),
+                 " (baseline run, no new-show/screen alerts)" if baseline else "")
+        _log_screens(shows)
+
+        events: list[Event] = []
+        events += detect_date_open(state, date_code, date_status, movie)
+        events += detect_new_screens(state, shows, date_code, movie)
+        events += detect_new_shows(state, shows, date_code, movie, settings.group_new_shows_over)
+        events += detect_availability(state, shows, movie, settings.fast_filling_level)
+        events += run_seat_monitor(state, shows, seat_provider, movie, now)
+        apply_date_snapshot(state, date_code, shows, date_status, now)
+        all_events += events
+        result.ok_dates.append(date_code)
+
+    if isinstance(seat_provider, UnavailableSeatProvider):
+        log.info("Seat monitor: %s", seat_provider.reason)
+
+    fresh = []
+    for ev in all_events:
+        if is_duplicate(state, ev.event_id, now, settings.dedup_window_minutes):
+            result.suppressed += 1
+        else:
+            fresh.append(ev)
+    result.events = fresh
+    for ev in fresh:
+        log.info("EVENT %s: %s", ev.kind, ev.title)
+
+    if fresh:
+        if movie:
+            notifier.movie_label = movie
+        result.sent = notifier.send(fresh)
+        for ev in result.sent:
+            record_notified(state, ev.event_id, now)
+
+    if not result.ok_dates:
+        log.error("Every date failed (%s). State not modified.", ", ".join(result.failed_dates))
+        result.exit_code = 1
+        return result
+
+    state["last_run"] = iso(now)
+    prune(state, now, settings.missing_prune_days, settings.notified_retention_days)
+    state_manager.save(state)
+    log.info("Summary: dates ok=%s failed=%s | events=%d sent=%d suppressed=%d",
+             result.ok_dates, result.failed_dates, len(fresh), len(result.sent),
+             result.suppressed)
+    return result
+
+
+def _log_screens(shows: list[ShowInfo]) -> None:
+    combos: dict[tuple[str, str], int] = {}
+    for s in shows:
+        k = (s.venue_name, s.screen_attr or "")
+        combos[k] = combos.get(k, 0) + 1
+    for (venue, screen), n in sorted(combos.items()):
+        log.info("   %s | screen=%r | %d show(s)", venue, screen, n)
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
+                        stream=sys.stdout)
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")  # emoji-safe on Windows consoles
+        except (AttributeError, ValueError):
+            pass
+    load_dotenv()
+    try:
+        movies = Settings.from_env().movies()
+    except ConfigError as exc:
+        log.error("Configuration error: %s", exc)
+        return 2
+    return run_movies(movies)
+
+
+def run_movies(movies: list[Settings], **run_kwargs: Any) -> int:
+    """Run one pass per movie. A failing movie never stops the others.
+
+    Returns the worst exit code. ``run_kwargs`` may hold ``make_fetcher`` /
+    ``make_notifier`` factories (tests) plus extra keyword args for ``run``.
+    """
+    fetcher_factory = run_kwargs.pop("make_fetcher", make_fetcher)
+    notifier_factory = run_kwargs.pop("make_notifier", make_notifier)
+    worst = 0
+    for settings in movies:
+        log.info("BMS-Seat-Monitor | movie=%s event=%s city=%s dates=%s theatres=%s "
+                 "times=%s state=%s%s",
+                 settings.movie_slug or "?", settings.event_code, settings.region_slug,
+                 settings.dates, [t.label for t in settings.theatres],
+                 settings.time_periods, settings.state_file.name,
+                 " | DRY RUN" if settings.dry_run else "")
+        try:
+            code = run(settings, fetcher=fetcher_factory(settings),
+                       notifier=notifier_factory(settings),
+                       state_manager=StateManager(settings.state_file), **run_kwargs).exit_code
+        except Exception:  # one movie must never stop the others
+            log.exception("Monitoring %s failed", settings.event_code)
+            code = 1
+        worst = max(worst, code)
+    return worst
+
+
+if __name__ == "__main__":
+    sys.exit(main())

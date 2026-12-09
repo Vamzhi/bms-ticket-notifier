@@ -1,0 +1,117 @@
+{
+  "_comment": "SYNTHETIC test fixture. Built by hand to follow exactly the response paths read by the ported parsers in providers/bms_showtimes.py. Not captured from BookMyShow: venue names, codes, sessions, prices and statuses are invented test data.",
+  "data": {
+    "topStickyWidgets": [
+      {
+        "type": "horizontal-text-list",
+        "data": [
+          {"leftText": {"data": [{"components": [{"text": "Telugu • UA"}]}]}}
+        ]
+      },
+      {
+        "type": "horizontal-block-list",
+        "data": [
+          {"id": "20261217", "styleId": "date-selected",
+           "data": [{"text": "THU"}, {"text": "17"}, {"text": "DEC"}]},
+          {"id": "20261218", "styleId": "date-default",
+           "data": [{"text": "FRI"}, {"text": "18"}, {"text": "DEC"}]}
+        ]
+      }
+    ],
+    "bottomSheetData": {
+      "format-selector": {
+        "widgets": [
+          {"type": "vertical-text-list",
+           "data": [{"styleId": "bottomsheet-subtitle", "text": "Sample Movie"}]}
+        ]
+      }
+    },
+    "showtimeWidgets": [
+      {
+        "type": "groupList",
+        "data": [
+          {
+            "type": "venueGroup",
+            "data": [
+              {
+                "type": "venue-card",
+                "additionalData": {"venueName": "ALLU Cinemas: Test Location", "venueCode": "TSTA"},
+                "showtimes": [
+                  {
+                    "title": "10:15 AM", "screenAttr": "Dolby Cinema",
+                    "additionalData": {
+                      "sessionId": "1001", "showDateCode": "20261217", "showTimeCode": "1015",
+                      "categories": [
+                        {"priceDesc": "PLATINUM", "curPrice": "450.00", "availStatus": "3"},
+                        {"priceDesc": "GOLD", "curPrice": "300.00", "availStatus": "0"}
+                      ]
+                    }
+                  },
+                  {
+                    "title": "07:30 PM", "screenAttr": "Screen 1",
+                    "additionalData": {
+                      "sessionId": "1002", "showDateCode": "20261217", "showTimeCode": "1930",
+                      "categories": [
+                        {"priceDesc": "PLATINUM", "curPrice": "450.00", "availStatus": "3"}
+                      ]
+                    }
+                  },
+                  {
+                    "title": "11:45 PM", "screenAttr": "Dolby Cinema",
+                    "additionalData": {
+                      "sessionId": "1003", "showDateCode": "20261217", "showTimeCode": "2345",
+                      "categories": [
+                        {"priceDesc": "PLATINUM", "curPrice": "450.00", "availStatus": "2"}
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "venue-card",
+                "additionalData": {"venueName": "Prasads Multiplex: Test Location", "venueCode": "TSTP"},
+                "showtimes": [
+                  {
+                    "title": "02:30 PM", "screenAttr": "",
+                    "additionalData": {
+                      "sessionId": "2001", "showDateCode": "20261217", "showTimeCode": "1430",
+                      "categories": [
+                        {"priceDesc": "RECLINER", "curPrice": "350.00", "availStatus": "1"},
+                        {"priceDesc": "PRIME", "curPrice": "250.00", "availStatus": "3"}
+                      ]
+                    }
+                  },
+                  {
+                    "title": "06:00 PM",
+                    "additionalData": {
+                      "sessionId": "2002", "showDateCode": "20261217", "showTimeCode": "1800",
+                      "attributes": "Infinity Vision 2D",
+                      "categories": [
+                        {"priceDesc": "PRIME", "curPrice": "250.00", "availStatus": "3"}
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "venue-card",
+                "additionalData": {"venueName": "Other Cinemas: Elsewhere", "venueCode": "TSTO"},
+                "showtimes": [
+                  {
+                    "title": "01:00 PM", "screenAttr": "Screen 2",
+                    "additionalData": {
+                      "sessionId": "3001", "showDateCode": "20261217", "showTimeCode": "1300",
+                      "categories": [
+                        {"priceDesc": "NORMAL", "curPrice": "150.00", "availStatus": "3"}
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
