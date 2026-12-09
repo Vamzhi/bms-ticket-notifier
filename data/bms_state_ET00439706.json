@@ -5,16 +5,317 @@
     "20261219": "BOOKABLE",
     "20261220": "BOOKABLE"
   },
-  "last_run": "2026-12-09T20:07:55Z",
+  "last_run": "2026-12-09T20:46:42Z",
   "last_success": {
-    "20261217": "2026-12-09T20:07:55Z",
-    "20261218": "2026-12-09T20:07:55Z",
-    "20261219": "2026-12-09T20:07:55Z",
-    "20261220": "2026-12-09T20:07:55Z"
+    "20261217": "2026-12-09T20:46:42Z",
+    "20261218": "2026-12-09T20:46:42Z",
+    "20261219": "2026-12-09T20:46:42Z",
+    "20261220": "2026-12-09T20:46:42Z"
   },
-  "notified": {},
+  "notified": {
+    "new_show|ACEV|27286|20261217": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27287|20261217": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27289|20261217": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27302|20261218": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27303|20261218": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27305|20261218": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27307|20261219": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27308|20261219": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27310|20261219": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27312|20261220": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27313|20261220": "2026-12-09T20:46:42Z",
+    "new_show|ACEV|27315|20261220": "2026-12-09T20:46:42Z"
+  },
   "seats": {},
   "shows": {
+    "ACEV|27286|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "1"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27286",
+      "time": "01:10 PM",
+      "time_code": "1310",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27287|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27287",
+      "time": "04:20 PM",
+      "time_code": "1620",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27289|20261217": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27289",
+      "time": "10:40 PM",
+      "time_code": "2240",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27302|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "3"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27302",
+      "time": "01:00 PM",
+      "time_code": "1300",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27303|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27303",
+      "time": "04:10 PM",
+      "time_code": "1610",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27305|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27305",
+      "time": "10:30 PM",
+      "time_code": "2230",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27307|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27307",
+      "time": "01:00 PM",
+      "time_code": "1300",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27308|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27308",
+      "time": "04:10 PM",
+      "time_code": "1610",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27310|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27310",
+      "time": "10:30 PM",
+      "time_code": "2230",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27312|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27312",
+      "time": "01:00 PM",
+      "time_code": "1300",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27313|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "2"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "1"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27313",
+      "time": "04:10 PM",
+      "time_code": "1610",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
+    "ACEV|27315|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "3"
+        },
+        "RECLINERS": {
+          "price": "350.00",
+          "since": "2026-12-09T20:46:42Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "first_seen": "2026-12-09T20:46:42Z",
+      "last_seen": "2026-12-09T20:46:42Z",
+      "missing_since": null,
+      "screen": "4K ATMOS",
+      "session_id": "27315",
+      "time": "10:30 PM",
+      "time_code": "2230",
+      "venue": "ART CINEMAS: Vanasthalipuram",
+      "venue_code": "ACEV"
+    },
     "AMBH|123730|20261217": {
       "categories": {
         "GOLD": {
@@ -35,7 +336,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "123730",
@@ -64,7 +365,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "123731",
@@ -93,7 +394,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "123733",
@@ -112,7 +413,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "VIP SCREEN",
       "session_id": "123913",
@@ -131,7 +432,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "Infinity Vision 2D",
       "session_id": "259085",
@@ -150,7 +451,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259087",
@@ -169,7 +470,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259348",
@@ -188,7 +489,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "Infinity Vision 2D",
       "session_id": "259349",
@@ -207,7 +508,7 @@
       },
       "date": "20261219",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259350",
@@ -226,7 +527,7 @@
       },
       "date": "20261220",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259351",
@@ -245,7 +546,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259854",
@@ -264,7 +565,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "260071",
@@ -283,7 +584,7 @@
       },
       "date": "20261219",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "260072",
@@ -302,7 +603,7 @@
       },
       "date": "20261220",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-09T20:07:55Z",
+      "last_seen": "2026-12-09T20:46:42Z",
       "missing_since": null,
       "screen": "",
       "session_id": "260074",
@@ -313,6 +614,16 @@
     }
   },
   "venues": {
+    "ACEV": {
+      "first_seen": "2026-12-09T20:46:42Z",
+      "name": "ART CINEMAS: Vanasthalipuram",
+      "screens": {
+        "4k atmos": {
+          "first_seen": "2026-12-09T20:46:42Z",
+          "label": "4K ATMOS"
+        }
+      }
+    },
     "AMBH": {
       "first_seen": "2026-12-09T19:22:06Z",
       "name": "AMB Cinemas: Gachibowli",
