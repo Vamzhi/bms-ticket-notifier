@@ -5,12 +5,12 @@
     "20261219": "BOOKABLE",
     "20261220": "BOOKABLE"
   },
-  "last_run": "2026-12-09T20:52:06Z",
+  "last_run": "2026-12-09T20:54:37Z",
   "last_success": {
     "20261217": "2026-12-09T20:46:42Z",
-    "20261218": "2026-12-09T20:52:06Z",
+    "20261218": "2026-12-09T20:54:37Z",
     "20261219": "2026-12-09T20:52:06Z",
-    "20261220": "2026-12-09T20:52:06Z"
+    "20261220": "2026-12-09T20:54:37Z"
   },
   "notified": {
     "back|ACEV|27312|20261220|RECLINERS:0>1": "2026-12-09T20:52:06Z",
@@ -25,7 +25,8 @@
     "new_show|ACEV|27310|20261219": "2026-12-09T20:46:42Z",
     "new_show|ACEV|27312|20261220": "2026-12-09T20:46:42Z",
     "new_show|ACEV|27313|20261220": "2026-12-09T20:46:42Z",
-    "new_show|ACEV|27315|20261220": "2026-12-09T20:46:42Z"
+    "new_show|ACEV|27315|20261220": "2026-12-09T20:46:42Z",
+    "sold_out|ACEV|27312|20261220|RECLINERS:1>0": "2026-12-09T20:54:37Z"
   },
   "seats": {},
   "shows": {
@@ -116,7 +117,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T20:46:42Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "4K ATMOS",
       "session_id": "27302",
@@ -140,7 +141,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T20:46:42Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "4K ATMOS",
       "session_id": "27303",
@@ -164,7 +165,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T20:46:42Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "4K ATMOS",
       "session_id": "27305",
@@ -254,13 +255,13 @@
         },
         "RECLINERS": {
           "price": "350.00",
-          "since": "2026-12-09T20:52:06Z",
-          "status": "1"
+          "since": "2026-12-09T20:54:37Z",
+          "status": "0"
         }
       },
       "date": "20261220",
       "first_seen": "2026-12-09T20:46:42Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "4K ATMOS",
       "session_id": "27312",
@@ -284,7 +285,7 @@
       },
       "date": "20261220",
       "first_seen": "2026-12-09T20:46:42Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "4K ATMOS",
       "session_id": "27313",
@@ -308,7 +309,7 @@
       },
       "date": "20261220",
       "first_seen": "2026-12-09T20:46:42Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "4K ATMOS",
       "session_id": "27315",
@@ -471,7 +472,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259348",
@@ -528,7 +529,7 @@
       },
       "date": "20261220",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "",
       "session_id": "259351",
@@ -566,7 +567,7 @@
       },
       "date": "20261218",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "",
       "session_id": "260071",
@@ -604,7 +605,7 @@
       },
       "date": "20261220",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-09T20:52:06Z",
+      "last_seen": "2026-12-09T20:54:37Z",
       "missing_since": null,
       "screen": "",
       "session_id": "260074",
