@@ -2,11 +2,11 @@
   "ET00439706": {
     "failing_since": null,
     "heartbeat": "2026-12-10",
-    "last_ok": "2026-12-10T17:40:53Z"
+    "last_ok": "2026-12-10T17:45:57Z"
   },
   "ET00491771": {
-    "failing_since": "2026-12-10T17:40:53Z",
+    "failing_since": null,
     "heartbeat": "2026-12-10",
-    "last_ok": "2026-12-10T17:35:44Z"
+    "last_ok": "2026-12-10T17:45:57Z"
   }
 }
