@@ -42,8 +42,8 @@ class DateInfo:
 class Event:
     """A notification-worthy change.
 
-    kind is one of: seat_unlock, back, new_screen, new_show, filling,
-    sold_out, improved, date_open.
+    kind is one of: seat_unlock, back, returned, new_screen, new_show, filling,
+    sold_out, improved, date_open, venue_removed (plus health kinds).
     """
 
     kind: str

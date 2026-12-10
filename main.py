@@ -23,11 +23,12 @@ from typing import Any, Callable
 
 from config import ConfigError, Settings, _int, load_dotenv
 from models import Event, ShowInfo
-from monitors.health import check_health, load_health, mark_sent, save_health
+from monitors.health import IST, check_health, load_health, mark_sent, save_health
 from monitors.availability_monitor import detect_availability, detect_date_open
 from monitors.screen_monitor import detect_new_screens
 from monitors.seat_monitor import SeatProvider, UnavailableSeatProvider, run_seat_monitor
-from monitors.show_monitor import assign_date, detect_new_shows, filter_shows
+from monitors.show_monitor import (assign_date, detect_new_shows, detect_removed_venues,
+                                   detect_returned_shows, filter_shows)
 from notifications.ntfy import NtfyNotifier
 from providers import bms_showtimes as bms
 from storage.state_manager import (
@@ -94,6 +95,7 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
         return result
 
     movie = ""
+    today = now.astimezone(IST).strftime("%Y%m%d")
     all_events: list[Event] = []
     for date_code in settings.dates:
         try:
@@ -128,6 +130,8 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
         events += detect_date_open(state, date_code, date_status, movie)
         events += detect_new_screens(state, shows, date_code, movie)
         events += detect_new_shows(state, shows, date_code, movie, settings.group_new_shows_over)
+        events += detect_returned_shows(state, shows, date_code, movie, now)
+        events += detect_removed_venues(state, shows, date_code, movie, now, today)
         events += detect_availability(state, shows, movie, settings.fast_filling_level)
         events += run_seat_monitor(state, shows, seat_provider, movie, now)
         apply_date_snapshot(state, date_code, shows, date_status, now)

@@ -26,12 +26,14 @@ log = logging.getLogger(__name__)
 PRIORITY: dict[str, int] = {
     "seat_unlock": 5,
     "back": 5,
+    "returned": 5,
     "date_open": 5,
     "new_screen": 4,
     "improved": 4,
     "new_show": 3,
     "filling": 3,
     "sold_out": 3,
+    "venue_removed": 3,
     "blocked": 5,
     "recovered": 4,
     "heartbeat": 2,
@@ -40,10 +42,12 @@ PRIORITY: dict[str, int] = {
 TAGS: dict[str, list[str]] = {
     "seat_unlock": ["fire", "seat"],
     "back": ["fire", "seat"],
+    "returned": ["repeat", "movie"],
     "new_screen": ["movie", "new"],
     "new_show": ["movie"],
     "filling": ["zap"],
     "sold_out": ["no_entry"],
+    "venue_removed": ["no_entry_sign"],
     "improved": ["green_circle"],
     "date_open": ["date"],
     "blocked": ["warning"],
@@ -52,8 +56,8 @@ TAGS: dict[str, list[str]] = {
 }
 
 # Higher-value alerts are sent first when the per-run limit is reached.
-ORDER = ["blocked", "seat_unlock", "back", "date_open", "new_screen", "improved",
-         "new_show", "filling", "sold_out", "recovered", "heartbeat"]
+ORDER = ["blocked", "seat_unlock", "back", "returned", "date_open", "new_screen", "improved",
+         "new_show", "filling", "venue_removed", "sold_out", "recovered", "heartbeat"]
 
 
 def mask(value: str) -> str:

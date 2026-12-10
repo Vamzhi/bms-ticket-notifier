@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import copy
+from datetime import datetime, timezone
+
 from config import Settings, parse_theatres
 from monitors.show_monitor import assign_date, filter_shows, time_in_periods
 from providers import bms_showtimes as bms
@@ -144,3 +147,87 @@ def test_date_opening_then_shows_appear(harness):
     r = harness.run()
     assert [e.kind for e in r.events if e.kind == "date_open"] == ["date_open"]
     assert any(e.kind == "new_show" for e in r.events)
+
+
+# ── Removed / returned shows ──────────────────────────────────────────────
+def _drop_venue(data, venue_code):
+    """Remove a venue's card from the response, as BMS does when it delists a theatre."""
+    widgets = data["data"]
+    def walk(node):
+        if isinstance(node, list):
+            node[:] = [n for n in node if not (
+                isinstance(n, dict) and n.get("additionalData", {}).get("venueCode") == venue_code
+                and "showtimes" in n)]
+            for n in node:
+                walk(n)
+        elif isinstance(node, dict):
+            for v in node.values():
+                walk(v)
+    walk(widgets)
+    assert all(c["additionalData"]["venueCode"] != venue_code for c in venue_cards(data))
+
+
+def _kinds(result):
+    return [e.kind for e in result.events]
+
+
+def test_venue_removed_alerts_once(harness):
+    harness.run()  # baseline
+    saved = copy.deepcopy(harness.data["20261217"])
+    _drop_venue(harness.data["20261217"], "TSTA")
+    r = harness.run()
+    assert _kinds(r) == ["venue_removed"]
+    ev = r.events[0]
+    assert ev.title == "🚫 SHOWS REMOVED: ALLU CINEMAS"
+    assert ev.date_code == "20261217" and "Thu, 17 Dec 2026" in ev.message
+    assert harness.run().events == []  # not repeated while still missing
+    harness.data["20261217"] = saved
+
+
+def test_single_show_disappearing_is_not_venue_removed(harness):
+    harness.run()
+    cards = venue_cards(harness.data["20261217"])
+    [allu] = [c for c in cards if c["additionalData"]["venueCode"] == "TSTA"]
+    allu["showtimes"].pop()
+    assert harness.run().events == []
+
+
+def test_removed_shows_coming_back_alert(harness):
+    harness.run()
+    saved = copy.deepcopy(harness.data["20261217"])
+    _drop_venue(harness.data["20261217"], "TSTA")
+    harness.run()
+    harness.run(minutes=20)  # still missing, now past RETURN_AFTER
+    harness.data["20261217"] = saved
+    r = harness.run()
+    assert _kinds(r) == ["returned"]
+    ev = r.events[0]
+    assert ev.title.startswith("🔁 ") and ev.title.endswith("SHOWS BACK: ALLU CINEMAS")
+    assert ev.venue_code == "TSTA" and ev.session_id
+    payload = harness.post.call_args_list[0].kwargs["json"]
+    assert payload["priority"] == 5
+    st = harness.state()["shows"]
+    assert all(not v.get("missing_since") for k, v in st.items()
+               if k.startswith("TSTA|") and k.endswith("|20261217"))
+    assert harness.run().events == []
+
+
+def test_baseline_run_has_no_removed_or_returned(harness):
+    _drop_venue(harness.data["20261217"], "TSTA")
+    assert harness.run().events == []
+
+
+def test_no_removed_alert_on_show_day(harness):
+    harness.run()
+    harness.now = datetime(2026, 12, 17, 6, 0, tzinfo=timezone.utc)  # 11:30 IST on the 17th
+    _drop_venue(harness.data["20261217"], "TSTA")
+    assert "venue_removed" not in _kinds(harness.run())
+
+
+def test_brief_blip_does_not_alert_returned(harness):
+    harness.run()
+    saved = copy.deepcopy(harness.data["20261217"])
+    _drop_venue(harness.data["20261217"], "TSTA")
+    harness.run()
+    harness.data["20261217"] = saved
+    assert harness.run().events == []  # missing only 5 min

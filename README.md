@@ -16,6 +16,8 @@ No paid APIs, hosting or databases are used. You need Python, `requests`, GitHub
 | 3 | New showtime | `🆕 NEW SHOW AVAILABLE` | 3 | movie | Active |
 | 4 | Tickets back (sold out → available) | `🔥 TICKETS BACK: ALLU CINEMAS` | 5 | fire, seat | Active |
 | 5 | Fast filling (available → filling fast / almost full) | `⚡ FAST FILLING: ALLU CINEMAS` | 3 | zap | Active |
+| – | Shows back (a show missing for 15+ min is listed again, e.g. a theatre re-listing) | `🔁 3 SHOWS BACK: ALLU CINEMAS` | 5 | repeat, movie | Active |
+| – | Shows removed (a theatre had shows for a future date and now lists none) | `🚫 SHOWS REMOVED: ALLU CINEMAS` | 3 | no_entry_sign | Active. Not sent for today's date, when shows drop off as they start |
 | – | Bookings open for a date | `📅 BOOKINGS OPEN: Thu, 17 Dec 2026` | 5 | date | Active |
 | – | Monitor not checking (every check failed for 15 min, e.g. BookMyShow blocking) | `⚠️ MONITOR NOT CHECKING: <movie>` | 5 | warning | Active. Repeats every 2 h while it lasts |
 | – | Monitor working again | `✅ MONITOR BACK: <movie>` | 4 | white_check_mark | Active |
@@ -174,7 +176,7 @@ With `BMS_URLS` (several movies) there is one such file per movie, `data/bms_sta
 
 Safety rules:
 - A date whose request fails is left untouched.
-- A show that disappears is only marked `missing_since`. If it comes back it is not "new", and it's pruned after 3 days.
+- A show that disappears is marked `missing_since` and pruned after 3 days. If a theatre's shows for a future date all disappear, you get `🚫 SHOWS REMOVED`. A show that comes back is not "new": after 15+ minutes missing it sends `🔁 SHOWS BACK`, and a shorter blip comes back silently.
 - If every date fails, the file isn't written at all. If the file is unreadable, the run stops instead of overwriting it.
 - The same alert id is not re-sent within 30 minutes. A transition that really happens again later (sold out → back → sold out → back) alerts each time.
 - Alerts are capped at 15 per run (most important first), plus one "N more" summary.

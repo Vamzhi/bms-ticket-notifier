@@ -1,14 +1,15 @@
-"""Show filtering and new-showtime detection (Feature 3)."""
+"""Show filtering, new-showtime detection (Feature 3) and removed/returned shows."""
 
 from __future__ import annotations
 
 import re
 from collections import defaultdict
+from datetime import datetime, timedelta
 
 from config import TIME_PERIODS, Settings, Theatre
 from models import Event, ShowInfo
 from monitors.common import fmt_date, short_venue, show_lines
-from storage.state_manager import State, is_baseline
+from storage.state_manager import State, is_baseline, iso, parse_iso
 
 # Optional screen filter (BMS_SCREEN_FILTER=on), ported from the old project.
 # BMS gives no screen number for Prasads (only "" or a format label such as
@@ -18,6 +19,10 @@ SCREEN_RULES: list[dict] = [
      "screens": [r"\bdolby\s*cinema\b", r"\bscreen\s*[-:#]?\s*0*1(?!\d)"]},
     {"venue": r"\bprasads?\b", "any_screen": True, "screens": []},
 ]
+
+# A show missing for less than this is a listing blip, not a re-listing:
+# it comes back silently, as it always did.
+RETURN_AFTER = timedelta(minutes=15)
 
 
 def match_theatre(venue_name: str, theatres: list[Theatre]) -> Theatre | None:
@@ -126,4 +131,77 @@ def detect_new_shows(state: State, shows: list[ShowInfo], date_code: str,
                 lines=show_lines(s, movie),
                 venue_code=s.venue_code, session_id=s.session_id,
                 date_code=s.date_code))
+    return events
+
+
+def detect_removed_venues(state: State, shows: list[ShowInfo], date_code: str,
+                          movie: str, now: datetime, today: str) -> list[Event]:
+    """A theatre that had shows for this date and now lists none.
+
+    Run before the snapshot is applied, so ``state`` still holds the previous
+    check. Skipped for today and past dates (``today`` is YYYYMMDD in IST):
+    on show day, shows drop off the listing once they start.
+    """
+    if is_baseline(state, date_code) or date_code <= today:
+        return []
+    current_venues = {s.venue_code for s in shows}
+    listed: dict[str, list[dict]] = defaultdict(list)
+    for entry in state.get("shows", {}).values():
+        if entry.get("date") == date_code and not entry.get("missing_since"):
+            listed[entry.get("venue_code", "")].append(entry)
+
+    events: list[Event] = []
+    for venue_code, entries in listed.items():
+        if not venue_code or venue_code in current_venues:
+            continue
+        entries.sort(key=lambda e: (e.get("time_code", ""), e.get("session_id", "")))
+        venue = entries[0].get("venue", "")
+        events.append(Event(
+            kind="venue_removed",
+            event_id=f"venue_removed|{venue_code}|{date_code}|{iso(now)}",
+            title=f"🚫 SHOWS REMOVED: {short_venue(venue)}",
+            lines=[f"Theatre: {venue or venue_code}",
+                   f"Movie: {movie or 'Unknown'}",
+                   f"Date: {fmt_date(date_code)}",
+                   "No longer listed:"]
+                  + [f"  {e.get('time') or '-'} | {e.get('screen') or 'Screen not specified'}"
+                     for e in entries]
+                  + ["You'll get 🔁 SHOWS BACK if they return."],
+            date_code=date_code))
+    return events
+
+
+def detect_returned_shows(state: State, shows: list[ShowInfo], date_code: str,
+                          movie: str, now: datetime) -> list[Event]:
+    """Shows missing for at least RETURN_AFTER that are listed again (e.g. a theatre re-listing)."""
+    if is_baseline(state, date_code):
+        return []
+    known = state.get("shows", {})
+    by_venue: dict[str, list[ShowInfo]] = defaultdict(list)
+    for s in shows:
+        entry = known.get(s.key)
+        missing = parse_iso(entry.get("missing_since")) if entry else None
+        if missing and now - missing >= RETURN_AFTER:
+            by_venue[s.venue_code].append(s)
+
+    events: list[Event] = []
+    for venue_code, vshows in by_venue.items():
+        vshows.sort(key=lambda s: (s.time_code, s.session_id))
+        first = vshows[0]
+        since = min(known[s.key]["missing_since"] for s in vshows)
+        if len(vshows) == 1:
+            title, lines = "🔁 SHOW BACK", show_lines(first, movie)
+        else:
+            title = f"🔁 {len(vshows)} SHOWS BACK"
+            lines = [f"Theatre: {first.venue_name}",
+                     f"Movie: {movie or 'Unknown'}",
+                     f"Date: {fmt_date(date_code)}",
+                     "Shows:"] + [f"  {s.time} | {s.screen_attr or 'Screen not specified'}"
+                                  for s in vshows]
+        events.append(Event(
+            kind="returned",
+            event_id="returned|" + ",".join(sorted(s.key for s in vshows)) + f"|{since}",
+            title=f"{title}: {short_venue(first.venue_name)}",
+            lines=lines, venue_code=venue_code, session_id=first.session_id,
+            date_code=date_code))
     return events
