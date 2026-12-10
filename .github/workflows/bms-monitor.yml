@@ -2,8 +2,9 @@ name: BMS Seat Monitor
 
 on:
   schedule:
-    # Every 5 minutes (GitHub's minimum; scheduled runs can start late or be skipped under load)
-    - cron: '*/5 * * * *'
+    # Every 5 minutes (GitHub's minimum; scheduled runs can start late or be skipped under load).
+    # Offset to minutes 2, 7, 12, ... on purpose: :00/:05 marks are GitHub's busiest and most often dropped.
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:  # "Run workflow" button
 
 # One run at a time: runs would otherwise race on data/bms_state.json.
