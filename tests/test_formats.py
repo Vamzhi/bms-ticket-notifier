@@ -130,7 +130,7 @@ def test_upgrade_absorbs_existing_shows_of_new_formats_silently(tmp_path):
     h = Harness(tmp_path)
     h.run()
     old = h.state()
-    del old["formats"]  # as written before formats were tracked
+    del old["formats"], old["format_dates"]  # as written before formats were tracked
     h.state_manager.save(old)
 
     fh = FormatHarness(tmp_path)
@@ -151,7 +151,7 @@ def test_upgrade_still_alerts_new_shows_in_the_url_format(tmp_path):
     h = Harness(tmp_path)
     h.run()
     old = h.state()
-    del old["formats"]
+    del old["formats"], old["format_dates"]
     h.state_manager.save(old)
     fh = FormatHarness(tmp_path)
     fh.now = h.now
@@ -165,3 +165,39 @@ def test_movie_without_format_selector_still_works(tmp_path):
     r = h.run()
     assert r.ok_dates == ["20261217", "20261218"]
     assert list(h.state()["formats"]) == [PRIMARY]
+
+
+def test_date_failing_on_upgrade_run_is_absorbed_when_it_succeeds(tmp_path):
+    # Seen live: the first all-formats run got 20261217 but was rate-limited
+    # on 20261218. When 20261218 later succeeds it must still be silent.
+    h = Harness(tmp_path)
+    h.run()
+    old = h.state()
+    del old["formats"], old["format_dates"]
+    h.state_manager.save(old)
+
+    fh = FormatHarness(tmp_path)
+    fh.now = h.now
+    fh.variants[("20261218", TE3D)] = None
+    r = fh.run()
+    assert r.failed_dates == ["20261218"] and kinds(r) == []
+    assert fh.state()["format_dates"] == ["20261217"]
+
+    fh.variants[("20261218", TE3D)] = format_variant(fh.data["20261218"], "7")
+    r = fh.run()
+    assert r.ok_dates == ["20261217", "20261218"] and kinds(r) == []
+    assert sorted(fh.state()["format_dates"]) == ["20261217", "20261218"]
+
+
+def test_seeding_never_changes_known_shows(tmp_path):
+    from storage.state_manager import seed_shows
+    h = FormatHarness(tmp_path)
+    h.run()
+    state = h.state()
+    before = copy.deepcopy(state["shows"])
+    shows = [s for s in bms.parse_shows(h.variants[("20261217", EN3D)]) if s.key in before]
+    assert shows
+    for s in shows:
+        s.categories = []
+    seed_shows(state, shows, h.now)
+    assert state["shows"] == before

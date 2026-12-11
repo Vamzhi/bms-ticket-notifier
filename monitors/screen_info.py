@@ -21,34 +21,53 @@ from __future__ import annotations
 
 import re
 
-# (venue regex, [(screen-label regex, description), ...]); first match wins.
-SCREENS: list[tuple[str, list[tuple[str, str]]]] = [
+# (venue regex, [(screen-label regex, description, premium), ...]); first
+# match wins. "premium" screens are the ones BMS_SCREEN_FILTER=on keeps.
+SCREENS: list[tuple[str, list[tuple[str, str, bool]]]] = [
     (r"\ballu\b", [
-        (r"dolby\s*cinema", "ALLU Screen 1 · Dolby Cinema · 75 ft · 644 seats"),
-        (r"laser|4k", "ALLU Screens 2–4 · 4K laser · 46 ft"),
+        # No Dolby shows listed yet, so the exact label is unknown: be lenient.
+        (r"dolby|screen\s*[-:#]?\s*0*1(?!\d)",
+         "ALLU Screen 1 · Dolby Cinema · 75 ft · 644 seats", True),
+        (r"laser|4k", "ALLU Screens 2–4 · 4K laser · 46 ft", False),
     ]),
     (r"\bamb\b", [
-        (r"hdr", "AMB Screen 1 · HDR by Barco · 60.3 ft"),
-        (r"\bvip\b", "AMB Screen 5 · VIP · 33 ft"),
-        (r"luxe", "AMB Screen 8 · MB Luxe · 18 ft"),
-        (r"flagship|laser", "AMB Screens 2–4, 6–7 · 4K RGB laser · 33–40 ft"),
+        (r"hdr", "AMB Screen 1 · HDR by Barco · 60.3 ft", True),
+        (r"\bvip\b", "AMB Screen 5 · VIP · 33 ft", True),
+        (r"luxe", "AMB Screen 8 · MB Luxe · 18 ft", True),
+        (r"flagship|laser", "AMB Screens 2–4, 6–7 · 4K RGB laser · 33–40 ft", False),
     ]),
     (r"\bprasads?\b", [
-        (r"hdr", "Prasads Screen 4 · PCX HDR by Barco · 390 seats"),
-        (r"\bpcx\b", "Prasads Screen 6 · PCX · 630 seats · India's largest screen"),
+        (r"hdr", "Prasads Screen 4 · PCX HDR by Barco · 390 seats", True),
+        (r"\bpcx\b", "Prasads Screen 6 · PCX · 630 seats · India's largest screen", True),
     ]),
 ]
 
 
-def describe_screen(venue_name: str | None, screen_attr: str | None) -> str | None:
-    """'Prasads Screen 4 · PCX HDR by Barco · 390 seats', or None if unknown."""
+def _match(venue_name: str | None,
+           screen_attr: str | None) -> tuple[str, str, bool] | None:
     screen = (screen_attr or "").strip()
     if not screen:
         return None
     for venue_re, rules in SCREENS:
         if re.search(venue_re, venue_name or "", re.IGNORECASE):
-            for screen_re, description in rules:
-                if re.search(screen_re, screen, re.IGNORECASE):
-                    return description
+            for rule in rules:
+                if re.search(rule[0], screen, re.IGNORECASE):
+                    return rule
             return None
     return None
+
+
+def describe_screen(venue_name: str | None, screen_attr: str | None) -> str | None:
+    """'Prasads Screen 4 · PCX HDR by Barco · 390 seats', or None if unknown."""
+    rule = _match(venue_name, screen_attr)
+    return rule[1] if rule else None
+
+
+def is_premium(venue_name: str | None, screen_attr: str | None) -> bool:
+    """True for the premium screens listed above.
+
+    A blank or unrecognised label is not premium: BookMyShow gives no way to
+    tell which screen such a show is on.
+    """
+    rule = _match(venue_name, screen_attr)
+    return bool(rule and rule[2])

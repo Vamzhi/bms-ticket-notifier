@@ -2,23 +2,14 @@
 
 from __future__ import annotations
 
-import re
 from collections import defaultdict
 from datetime import datetime, timedelta
 
 from config import TIME_PERIODS, Settings, Theatre
 from models import Event, ShowInfo
 from monitors.common import fmt_date, short_venue, show_lines, show_summary
+from monitors.screen_info import is_premium
 from storage.state_manager import State, is_baseline, iso, parse_iso
-
-# Optional screen filter (BMS_SCREEN_FILTER=on), ported from the old project.
-# BMS gives no screen number for Prasads (only "" or a format label such as
-# "Infinity Vision 2D"), so every Prasads screen is accepted.
-SCREEN_RULES: list[dict] = [
-    {"venue": r"\ballu\b",
-     "screens": [r"\bdolby\s*cinema\b", r"\bscreen\s*[-:#]?\s*0*1(?!\d)"]},
-    {"venue": r"\bprasads?\b", "any_screen": True, "screens": []},
-]
 
 # A show missing for less than this is a listing blip, not a re-listing:
 # it comes back silently, as it always did.
@@ -49,14 +40,8 @@ def time_in_periods(time_code: str, periods: list[str]) -> bool:
 
 
 def passes_screen_rule(show: ShowInfo) -> bool:
-    for rule in SCREEN_RULES:
-        if re.search(rule["venue"], show.venue_name or "", re.IGNORECASE):
-            if rule.get("any_screen"):
-                return True
-            screen = (show.screen_attr or "").strip()
-            return bool(screen) and any(
-                re.search(p, screen, re.IGNORECASE) for p in rule["screens"])
-    return True  # venues without a rule are not screen-filtered
+    """BMS_SCREEN_FILTER=on keeps only the premium screens (see screen_info)."""
+    return is_premium(show.venue_name, show.screen_attr)
 
 
 def assign_date(shows: list[ShowInfo], date_code: str,

@@ -145,7 +145,7 @@ Go to **Settings → Secrets and variables → Actions → Variables → New rep
 | `BMS_THEATRES` | no | `allu,prasads,amb,art` | `allu`, `prasad`/`prasads`, `amb` and `art` (matches "ART Cinema"/"ART Cinemas") are built-in aliases. Any other text is matched as a substring of the venue name. |
 | `BMS_TIME` | no | `morning,afternoon,evening,night` | morning 06:00–12:00, afternoon 12:00–16:00, evening 16:00–19:00, night 19:00–06:00 (includes after-midnight shows). `all` disables the filter. |
 | `BMS_FORMATS` | no | all | Limit the languages/formats checked, comma-separated. An item matches when all its words appear in "<language> <format>": `english,telugu`, `3d,4dx`, `telugu 3d`. `all` or empty checks every format. Use it to send fewer requests if BookMyShow starts refusing them. |
-| `BMS_SCREEN_FILTER` | no | `off` | `on` limits ALLU to Dolby Cinema or Screen 1 (the old project's rule). Prasads is never screen-filtered. |
+| `BMS_SCREEN_FILTER` | no | `off` | `on` keeps only the premium screens: ALLU Dolby Cinema (Screen 1), AMB HDR by Barco (Screen 1), VIP (Screen 5) and MB Luxe (Screen 8), Prasads PCX HDR by Barco (Screen 4) and PCX (Screen 6). Shows with a blank or generic screen label are dropped, since they can't be tied to a premium screen. The list is in `monitors/screen_info.py`. On its own this doesn't reduce requests; pair it with `BMS_FORMATS=english 2d,english hdr,english ms infvsn,english ms-infinity`, the formats the premium screens currently use. |
 | `FAST_FILLING_LEVEL` | no | `2` | `2` alerts on a drop to FILLING FAST or ALMOST FULL. `1` alerts only on a drop to ALMOST FULL. |
 | `AUTO_OPEN` | no | `false` | see [Auto-open](#auto-open) |
 | `NTFY_SERVER` | no | `https://ntfy.sh` | for self-hosted ntfy |

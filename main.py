@@ -26,6 +26,7 @@ from models import Event, FormatInfo, ShowInfo
 from monitors.health import IST, check_health, load_health, mark_sent, save_health
 from monitors.availability_monitor import detect_availability, detect_date_open
 from monitors.screen_monitor import detect_new_screens
+from monitors.screen_info import is_premium
 from monitors.seat_monitor import SeatProvider, UnavailableSeatProvider, run_seat_monitor
 from monitors.show_monitor import (assign_date, detect_new_shows, detect_removed_venues,
                                    detect_returned_shows, filter_shows)
@@ -95,11 +96,12 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
         result.exit_code = 1
         return result
 
+    if settings.screen_filter:
+        _forget_filtered_screens(state)
+
     movie = ""
     today = now.astimezone(IST).strftime("%Y%m%d")
     all_events: list[Event] = []
-    # No "formats" yet: this is the first run covering every language/format.
-    first_all_formats = "formats" not in state
     for date_code in settings.dates:
         try:
             data = fetcher(date_code)
@@ -128,9 +130,11 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
             continue
 
         baseline = is_baseline(state, date_code)
-        if first_all_formats and not baseline:
-            # First run covering every format: shows already listed in the
-            # newly covered formats are recorded silently, not as new.
+        if not baseline and date_code not in state.get("format_dates", []):
+            # First successful check of this date with every format: shows
+            # already listed in the other formats are recorded silently, not
+            # as new. Tracked per date, so a date that failed on the first
+            # run is still absorbed when it later succeeds.
             seed_shows(state, [s for s in shows if s.event_code != settings.event_code], now)
         log.info("%s: status=%s, %d show(s) at target theatres%s", date_code,
                  date_status or "not listed", len(shows),
@@ -150,6 +154,9 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
             if not ev.event_code and ev.session_id:
                 ev.event_code = codes.get((ev.venue_code, ev.session_id), "")
         apply_date_snapshot(state, date_code, shows, date_status, now)
+        format_dates = state.setdefault("format_dates", [])
+        if date_code not in format_dates:
+            format_dates.append(date_code)
         seen = state.setdefault("formats", {})
         for f in formats or [_primary_format(settings)]:
             if f.event_code not in seen and settings.wants_format(f):
@@ -189,6 +196,18 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
              result.ok_dates, result.failed_dates, len(fresh), len(result.sent),
              result.suppressed)
     return result
+
+
+def _forget_filtered_screens(state: dict[str, Any]) -> None:
+    """Drop saved shows the screen filter excludes.
+
+    Otherwise turning BMS_SCREEN_FILTER on would make every non-premium show
+    look removed (and a theatre with only regular screens "SHOWS REMOVED").
+    """
+    for key, entry in list(state.get("shows", {}).items()):
+        if not is_premium(entry.get("venue"), entry.get("screen")):
+            del state["shows"][key]
+            state.get("seats", {}).pop(key, None)
 
 
 def _primary_format(settings: Settings) -> FormatInfo:

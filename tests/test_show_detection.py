@@ -81,10 +81,12 @@ def test_time_filter_applied():
     assert [s.session_id for s in shows] == ["1001"]
 
 
-def test_screen_filter_ported_rules():
+def test_screen_filter_keeps_only_premium_screens():
     settings = Settings(bms_url=BMS_URL, screen_filter=True)
     ids = {s.session_id for s in filter_shows(bms.parse_shows(load_fixture()), settings)}
-    assert ids == {"1001", "1002", "1003", "2001", "2002"}
+    # ALLU Dolby Cinema / "Screen 1" are kept; Prasads' blank and
+    # "Infinity Vision 2D" labels can't be tied to a premium screen.
+    assert ids == {"1001", "1002", "1003"}
     data = load_fixture()
     add_showtime(data, "TSTA", "1009", "09:00 AM", "0900", screen="Screen 10")
     ids = {s.session_id for s in filter_shows(bms.parse_shows(data), settings)}

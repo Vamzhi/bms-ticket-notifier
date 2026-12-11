@@ -139,7 +139,8 @@ def seed_shows(state: State, shows: list[ShowInfo], now: datetime) -> None:
     """
     ts = iso(now)
     for s in shows:
-        _record_show(state, s, ts)
+        if s.key not in state["shows"]:  # never touch what's already tracked
+            _record_show(state, s, ts)
 
 
 def _record_show(state: State, s: ShowInfo, ts: str) -> None:

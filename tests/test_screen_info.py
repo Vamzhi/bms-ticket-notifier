@@ -52,3 +52,35 @@ def test_alert_lines_include_screen_description():
 def test_grouped_line_includes_screen_number():
     assert show_summary(show(PRASADS, "PCX HDR by BARCO")) == (
         "  07:30 PM | English HDR By Barco | PCX HDR by BARCO (Prasads Screen 4)")
+
+
+@pytest.mark.parametrize("venue, label, premium", [
+    (ALLU, "Dolby Cinema", True),
+    (ALLU, "DOLBY VISION + ATMOS", True),
+    (ALLU, "Screen 1", True),
+    (ALLU, "LASER 4K ATMOS", False),
+    (ALLU, "Screen 10", False),
+    (AMB, "HDR BY BARCO", True),
+    (AMB, "VIP SCREEN", True),
+    (AMB, "MB LUXE", True),
+    (AMB, "BARCO FLAGSHIP LASER DOLBY ATMOS", False),
+    (PRASADS, "PCX HDR by BARCO", True),
+    (PRASADS, "PCX Screen", True),
+    (PRASADS, "Infinity Vision 3D", False),
+    (PRASADS, "", False),
+])
+def test_premium_screens(venue, label, premium):
+    from monitors.screen_info import is_premium
+    assert is_premium(venue, label) is premium
+
+
+def test_turning_filter_on_forgets_regular_screens_without_alerts(tmp_path):
+    from tests.conftest import Harness
+    h = Harness(tmp_path)
+    h.run()
+    assert any(e["screen"] == "Infinity Vision 2D" for e in h.state()["shows"].values())
+    h.settings.screen_filter = True
+    r = h.run()
+    assert r.events == []  # no "SHOWS REMOVED" for Prasads
+    screens = {e["screen"] for e in h.state()["shows"].values()}
+    assert screens == {"Dolby Cinema", "Screen 1"}
