@@ -7,7 +7,8 @@
   },
   "format_dates": [
     "20261218",
-    "20261219"
+    "20261219",
+    "20261220"
   ],
   "formats": {
     "ET00439706": {
@@ -63,12 +64,12 @@
       "label": "Telugu 3D"
     }
   },
-  "last_run": "2026-12-11T18:50:53Z",
+  "last_run": "2026-12-11T18:55:39Z",
   "last_success": {
     "20261217": "2026-12-11T18:31:13Z",
-    "20261218": "2026-12-11T18:50:53Z",
-    "20261219": "2026-12-11T18:50:53Z",
-    "20261220": "2026-12-11T18:25:46Z"
+    "20261218": "2026-12-11T18:55:39Z",
+    "20261219": "2026-12-11T18:55:39Z",
+    "20261220": "2026-12-11T18:55:39Z"
   },
   "notified": {
     "back|ACEV|27308|20261219|RECLINERS:0>1": "2026-12-09T20:57:09Z",
@@ -222,7 +223,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122559",
@@ -253,7 +254,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122560",
@@ -284,7 +285,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:50:53Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122563",
@@ -315,10 +316,72 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:50:53Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122564",
+      "time": "07:40 PM",
+      "time_code": "1940",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|122567|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "event_code": "ET00526287",
+      "first_seen": "2026-12-11T18:55:39Z",
+      "format": "English MS INFVSN 2D",
+      "last_seen": "2026-12-11T18:55:39Z",
+      "missing_since": null,
+      "screen": "HDR BY BARCO",
+      "session_id": "122567",
+      "time": "10:05 AM",
+      "time_code": "1005",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|122568|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "event_code": "ET00526287",
+      "first_seen": "2026-12-11T18:55:39Z",
+      "format": "English MS INFVSN 2D",
+      "last_seen": "2026-12-11T18:55:39Z",
+      "missing_since": null,
+      "screen": "HDR BY BARCO",
+      "session_id": "122568",
       "time": "07:40 PM",
       "time_code": "1940",
       "venue": "AMB Cinemas: Gachibowli",
@@ -346,7 +409,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122678",
@@ -377,10 +440,41 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:50:53Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122908",
+      "time": "01:15 PM",
+      "time_code": "1315",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|122918|20261220": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "event_code": "ET00526287",
+      "first_seen": "2026-12-11T18:55:39Z",
+      "format": "English MS INFVSN 2D",
+      "last_seen": "2026-12-11T18:55:39Z",
+      "missing_since": null,
+      "screen": "HDR BY BARCO",
+      "session_id": "122918",
       "time": "01:15 PM",
       "time_code": "1315",
       "venue": "AMB Cinemas: Gachibowli",
@@ -450,7 +544,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259256",
@@ -576,7 +670,7 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259309",
@@ -597,10 +691,31 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-11T18:50:53Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259413",
+      "time": "11:30 AM",
+      "time_code": "1130",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259419|20261220": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "event_code": "ET00526396",
+      "first_seen": "2026-12-11T18:55:39Z",
+      "format": "English HDR By Barco",
+      "last_seen": "2026-12-11T18:55:39Z",
+      "missing_since": null,
+      "screen": "PCX HDR by BARCO",
+      "session_id": "259419",
       "time": "11:30 AM",
       "time_code": "1130",
       "venue": "Prasads Multiplex: Hyderabad",
@@ -618,10 +733,31 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:50:53Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-11T18:50:53Z",
+      "last_seen": "2026-12-11T18:55:39Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259424",
+      "time": "08:00 AM",
+      "time_code": "0800",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259430|20261220": {
+      "categories": {
+        "GOLD + 3D GlassL": {
+          "price": "400.00",
+          "since": "2026-12-11T18:55:39Z",
+          "status": "0"
+        }
+      },
+      "date": "20261220",
+      "event_code": "ET00526306",
+      "first_seen": "2026-12-11T18:55:39Z",
+      "format": "English MS-Infinity Vsn 3d",
+      "last_seen": "2026-12-11T18:55:39Z",
+      "missing_since": null,
+      "screen": "PCX Screen",
+      "session_id": "259430",
       "time": "08:00 AM",
       "time_code": "0800",
       "venue": "Prasads Multiplex: Hyderabad",
