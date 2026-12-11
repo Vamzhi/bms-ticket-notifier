@@ -26,7 +26,8 @@ import re
 SCREENS: list[tuple[str, list[tuple[str, str, bool]]]] = [
     (r"\ballu\b", [
         # No Dolby shows listed yet, so the exact label is unknown: be lenient.
-        (r"dolby|screen\s*[-:#]?\s*0*1(?!\d)",
+        # "Dolby Atmos" alone is a sound label used on regular laser screens.
+        (r"dolby(?!\s*atmos)|screen\s*[-:#]?\s*0*1(?!\d)",
          "ALLU Screen 1 · Dolby Cinema · 75 ft · 644 seats", True),
         (r"laser|4k", "ALLU Screens 2–4 · 4K laser · 46 ft", False),
     ]),
