@@ -44,6 +44,7 @@ jobs:
           BMS_DATES: ${{ vars.BMS_DATES }}
           BMS_THEATRES: ${{ vars.BMS_THEATRES }}
           BMS_TIME: ${{ vars.BMS_TIME }}
+          BMS_FORMATS: ${{ vars.BMS_FORMATS }}
           BMS_SCREEN_FILTER: ${{ vars.BMS_SCREEN_FILTER }}
           FAST_FILLING_LEVEL: ${{ vars.FAST_FILLING_LEVEL }}
           AUTO_OPEN: ${{ vars.AUTO_OPEN }}

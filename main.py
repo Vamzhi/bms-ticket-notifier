@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from config import ConfigError, Settings, _int, load_dotenv
-from models import Event, ShowInfo
+from models import Event, FormatInfo, ShowInfo
 from monitors.health import IST, check_health, load_health, mark_sent, save_health
 from monitors.availability_monitor import detect_availability, detect_date_open
 from monitors.screen_monitor import detect_new_screens
@@ -33,11 +33,12 @@ from notifications.ntfy import NtfyNotifier
 from providers import bms_showtimes as bms
 from storage.state_manager import (
     StateCorruptError, StateManager, apply_date_snapshot, is_baseline,
-    is_duplicate, iso, prune, record_notified, utc_now)
+    is_duplicate, iso, prune, record_notified, seed_shows, utc_now)
 
 log = logging.getLogger("bms_monitor")
 
-Fetcher = Callable[[str], "dict[str, Any] | None"]
+# fetch(date_code, event_code=None): event_code defaults to the URL's code.
+Fetcher = Callable[..., "dict[str, Any] | None"]
 
 
 @dataclass
@@ -58,12 +59,12 @@ _last_request = [0.0]
 def make_fetcher(settings: Settings) -> Fetcher:
     region_code, region_slug, lat, lon, geohash = bms.resolve_region(settings.region_slug)
 
-    def fetch(date_code: str) -> dict[str, Any] | None:
+    def fetch(date_code: str, event_code: str | None = None) -> dict[str, Any] | None:
         wait = _last_request[0] + REQUEST_GAP_SECONDS - time.monotonic()
         if wait > 0:
             time.sleep(wait)
         try:
-            return bms.fetch_bms(settings.event_code, date_code, region_code,
+            return bms.fetch_bms(event_code or settings.event_code, date_code, region_code,
                                  region_slug, lat, lon, geohash)
         finally:
             _last_request[0] = time.monotonic()
@@ -97,6 +98,8 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
     movie = ""
     today = now.astimezone(IST).strftime("%Y%m%d")
     all_events: list[Event] = []
+    # No "formats" yet: this is the first run covering every language/format.
+    first_all_formats = "formats" not in state
     for date_code in settings.dates:
         try:
             data = fetcher(date_code)
@@ -112,15 +115,23 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
             if not movie and info.get("name") != "Unknown Movie":
                 movie = info["name"]
             date_status = {d.date_code: d.status for d in bms.parse_dates(data)}.get(date_code)
-            parsed = bms.parse_shows(data)
-            shows = filter_shows(assign_date(parsed, date_code, date_status), settings)
+            formats = bms.parse_formats(data)
         except Exception as exc:  # unexpected response shape
             log.error("Could not parse response for %s (%s): previous state kept",
                       date_code, type(exc).__name__)
             result.failed_dates.append(date_code)
             continue
 
+        shows = _fetch_all_formats(settings, fetcher, data, formats, date_code, date_status)
+        if shows is None:
+            result.failed_dates.append(date_code)
+            continue
+
         baseline = is_baseline(state, date_code)
+        if first_all_formats and not baseline:
+            # First run covering every format: shows already listed in the
+            # newly covered formats are recorded silently, not as new.
+            seed_shows(state, [s for s in shows if s.event_code != settings.event_code], now)
         log.info("%s: status=%s, %d show(s) at target theatres%s", date_code,
                  date_status or "not listed", len(shows),
                  " (baseline run, no new-show/screen alerts)" if baseline else "")
@@ -134,7 +145,15 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
         events += detect_removed_venues(state, shows, date_code, movie, now, today)
         events += detect_availability(state, shows, movie, settings.fast_filling_level)
         events += run_seat_monitor(state, shows, seat_provider, movie, now)
+        codes = {(s.venue_code, s.session_id): s.event_code for s in shows}
+        for ev in events:
+            if not ev.event_code and ev.session_id:
+                ev.event_code = codes.get((ev.venue_code, ev.session_id), "")
         apply_date_snapshot(state, date_code, shows, date_status, now)
+        seen = state.setdefault("formats", {})
+        for f in formats or [_primary_format(settings)]:
+            if f.event_code not in seen and settings.wants_format(f):
+                seen[f.event_code] = {"label": f.label, "first_seen": iso(now)}
         all_events += events
         result.ok_dates.append(date_code)
 
@@ -170,6 +189,59 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
              result.ok_dates, result.failed_dates, len(fresh), len(result.sent),
              result.suppressed)
     return result
+
+
+def _primary_format(settings: Settings) -> FormatInfo:
+    return FormatInfo("", "", settings.event_code)
+
+
+def _fetch_all_formats(settings: Settings, fetcher: Fetcher, data: dict[str, Any],
+                       formats: list[FormatInfo], date_code: str,
+                       date_status: str | None) -> list[ShowInfo] | None:
+    """Shows of every wanted language/format for one date, tagged by format.
+
+    ``data`` is the already-fetched response for the URL's own code. Returns
+    None if any format fails, so a partial picture never looks like removed
+    shows.
+    """
+    primary = next((f for f in formats if f.event_code == settings.event_code),
+                   _primary_format(settings))
+    wanted = [f for f in formats if settings.wants_format(f)]
+    if not formats:
+        wanted = [primary]  # no format selector: just the URL's own code
+    if formats:
+        log.info("%s: %d of %d format(s) monitored: %s", date_code, len(wanted),
+                 len(formats), ", ".join(f.label for f in wanted) or "none")
+
+    shows: dict[str, ShowInfo] = {}
+    for f in wanted:
+        if f.event_code == settings.event_code:
+            resp = data
+        else:
+            try:
+                resp = fetcher(date_code, f.event_code)
+            except Exception as exc:
+                log.error("Fetch for %s %s raised %s", date_code, f.label,
+                          type(exc).__name__)
+                resp = None
+            if not resp or not isinstance(resp, dict):
+                log.warning("No data for %s %s (%s): previous state kept unchanged",
+                            date_code, f.label, f.event_code)
+                return None
+        try:
+            parsed = assign_date(bms.parse_shows(resp), date_code, date_status)
+        except Exception as exc:
+            log.error("Could not parse %s %s (%s): previous state kept",
+                      date_code, f.label, type(exc).__name__)
+            return None
+        kept = filter_shows(parsed, settings)
+        for s in kept:
+            s.event_code, s.format_label = f.event_code, f.label
+            shows.setdefault(s.key, s)
+        if formats:
+            log.info("   %s (%s): %d show(s) at target theatres", f.label or "-",
+                     f.event_code, len(kept))
+    return list(shows.values())
 
 
 def _log_screens(shows: list[ShowInfo]) -> None:

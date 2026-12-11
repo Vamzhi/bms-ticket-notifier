@@ -26,10 +26,26 @@ class ShowInfo:
     time_code: str
     screen_attr: str
     categories: list[CatInfo] = field(default_factory=list)
+    # The language/format this show was fetched under (each has its own ET code).
+    event_code: str = ""
+    format_label: str = ""
 
     @property
     def key(self) -> str:
         return f"{self.venue_code}|{self.session_id}|{self.date_code}"
+
+
+@dataclass(frozen=True)
+class FormatInfo:
+    """One language+format of a movie; BMS gives each its own event code."""
+
+    language: str
+    format: str
+    event_code: str
+
+    @property
+    def label(self) -> str:
+        return " ".join(p for p in (self.language, self.format) if p)
 
 
 @dataclass
@@ -53,6 +69,7 @@ class Event:
     venue_code: str = ""
     session_id: str = ""
     date_code: str = ""
+    event_code: str = ""  # the show's format code, for the seat-layout link
 
     @property
     def message(self) -> str:

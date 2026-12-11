@@ -121,37 +121,7 @@ def apply_date_snapshot(state: State, date_code: str, shows: list[ShowInfo],
     current_keys = set()
     for s in shows:
         current_keys.add(s.key)
-        venue = state["venues"].setdefault(
-            s.venue_code, {"name": s.venue_name, "first_seen": ts, "screens": {}})
-        venue["name"] = s.venue_name or venue.get("name", "")
-        norm = normalize_screen(s.screen_attr)
-        if norm and norm not in venue["screens"]:
-            venue["screens"][norm] = {"label": s.screen_attr.strip(), "first_seen": ts}
-
-        entry = state["shows"].get(s.key)
-        if entry is None:
-            entry = {"first_seen": ts, "categories": {}}
-            state["shows"][s.key] = entry
-        entry.update({
-            "venue_code": s.venue_code,
-            "venue": s.venue_name,
-            "session_id": s.session_id,
-            "date": s.date_code,
-            "time": s.time,
-            "time_code": s.time_code,
-            "screen": s.screen_attr,
-            "last_seen": ts,
-            "missing_since": None,
-        })
-        cats = entry.setdefault("categories", {})
-        for c in s.categories:
-            prev = cats.get(c.name, {})
-            changed = prev.get("status") != c.status
-            cats[c.name] = {
-                "price": c.price,
-                "status": c.status,
-                "since": ts if changed or "since" not in prev else prev["since"],
-            }
+        _record_show(state, s, ts)
 
     for key, entry in state["shows"].items():
         if entry.get("date") == date_code and key not in current_keys:
@@ -159,6 +129,55 @@ def apply_date_snapshot(state: State, date_code: str, shows: list[ShowInfo],
                 entry["missing_since"] = ts
 
     state["last_success"][date_code] = ts
+
+
+def seed_shows(state: State, shows: list[ShowInfo], now: datetime) -> None:
+    """Record shows as already known, without marking any other show missing.
+
+    Used when a run starts covering a format for the first time, so its
+    already-listed shows don't all alert as new.
+    """
+    ts = iso(now)
+    for s in shows:
+        _record_show(state, s, ts)
+
+
+def _record_show(state: State, s: ShowInfo, ts: str) -> None:
+    venue = state["venues"].setdefault(
+        s.venue_code, {"name": s.venue_name, "first_seen": ts, "screens": {}})
+    venue["name"] = s.venue_name or venue.get("name", "")
+    norm = normalize_screen(s.screen_attr)
+    if norm and norm not in venue["screens"]:
+        venue["screens"][norm] = {"label": s.screen_attr.strip(), "first_seen": ts}
+
+    entry = state["shows"].get(s.key)
+    if entry is None:
+        entry = {"first_seen": ts, "categories": {}}
+        state["shows"][s.key] = entry
+    entry.update({
+        "venue_code": s.venue_code,
+        "venue": s.venue_name,
+        "session_id": s.session_id,
+        "date": s.date_code,
+        "time": s.time,
+        "time_code": s.time_code,
+        "screen": s.screen_attr,
+        "last_seen": ts,
+        "missing_since": None,
+    })
+    if s.format_label:
+        entry["format"] = s.format_label
+    if s.event_code:
+        entry["event_code"] = s.event_code
+    cats = entry.setdefault("categories", {})
+    for c in s.categories:
+        prev = cats.get(c.name, {})
+        changed = prev.get("status") != c.status
+        cats[c.name] = {
+            "price": c.price,
+            "status": c.status,
+            "since": ts if changed or "since" not in prev else prev["since"],
+        }
 
 
 def prune(state: State, now: datetime, missing_prune_days: int,

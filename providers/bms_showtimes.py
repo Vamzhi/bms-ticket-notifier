@@ -21,7 +21,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from models import CatInfo, DateInfo, ShowInfo
+from models import CatInfo, DateInfo, FormatInfo, ShowInfo
 
 log = logging.getLogger(__name__)
 
@@ -170,6 +170,32 @@ def parse_movie_info(data: dict[str, Any]) -> dict[str, str]:
                 if d.get("styleId") == "bottomsheet-subtitle":
                     info["name"] = d.get("text", info["name"])
     return info
+
+
+def parse_formats(data: dict[str, Any]) -> list[FormatInfo]:
+    """Every language/format offered for the movie, from the format selector.
+
+    Each chip-list is one language; each chip one format with its own event
+    code (e.g. English 3D -> ET00526289).
+    """
+    formats: list[FormatInfo] = []
+    seen: set[str] = set()
+    bs = data.get("data", {}).get("bottomSheetData", {})
+    for w in bs.get("format-selector", {}).get("widgets", []):
+        if w.get("type") != "chip-list":
+            continue
+        language = str(w.get("text", "")).strip()
+        for chip in w.get("data", []):
+            addl = (chip.get("cta") or {}).get("additionalData") or {}
+            code = str(addl.get("eventCode", "")).strip()
+            if not re.match(r"^ET\d+$", code) or code in seen:
+                continue
+            seen.add(code)
+            formats.append(FormatInfo(
+                language=str(addl.get("language") or language).strip(),
+                format=str(chip.get("title", "")).strip(),
+                event_code=code))
+    return formats
 
 
 def parse_dates(data: dict[str, Any]) -> list[DateInfo]:

@@ -43,6 +43,26 @@ price category, that API reports `availStatus`:
 The monitor does not request seat-layout pages, and it never tries to get around a CAPTCHA, login, anti-bot check or rate limit.
 If BookMyShow refuses a request, the error is logged and that date is retried on the next run.
 
+### Languages and formats
+On BookMyShow every language+format of a movie (English 2D, English 3D, Telugu MS INFVSN 2D, 4DX, EPIQ, …)
+has its own `ET…` code; the URL you configure is just one of them. Each check reads the movie's
+"Select language and format" list from the first response and then fetches **every** format for
+each date (or only those matching `BMS_FORMATS`). Alerts show a `Format:` line, and tapping one opens
+that format's seat layout. If any format's request fails, the whole date is treated as failed and
+its state is kept, so a partial response never looks like removed shows.
+
+That means one request per format per date: Avengers: Doomsday (13 formats) plus Dune: Part Three
+(5 formats) for 2 dates is 36 requests per check, about 75 seconds with the 2-second gap.
+
+The first run after this was added records the shows that are already listed in the newly covered
+formats without alerting. After that, new shows in any format, including formats BookMyShow adds
+later, alert as usual.
+
+Alerts also describe known screens, e.g. `Screen: PCX HDR by BARCO (Prasads Screen 4 · PCX HDR by Barco · 390 seats)`.
+The list of ALLU (4), AMB (8) and Prasads (6) screens is in `monitors/screen_info.py`. BookMyShow
+gives only a screen label, so a generic label such as ALLU's `LASER 4K ATMOS` names the group of
+screens it could be (`ALLU Screens 2–4`), and labels that can't be pinned down (blank, `Infinity Vision 2D`) get no description.
+
 ---
 
 ## 1. Installation (local)
@@ -124,6 +144,7 @@ Go to **Settings → Secrets and variables → Actions → Variables → New rep
 | `BMS_DATES` | no | `20261217,20261218` | `YYYYMMDD`, comma-separated |
 | `BMS_THEATRES` | no | `allu,prasads,amb,art` | `allu`, `prasad`/`prasads`, `amb` and `art` (matches "ART Cinema"/"ART Cinemas") are built-in aliases. Any other text is matched as a substring of the venue name. |
 | `BMS_TIME` | no | `morning,afternoon,evening,night` | morning 06:00–12:00, afternoon 12:00–16:00, evening 16:00–19:00, night 19:00–06:00 (includes after-midnight shows). `all` disables the filter. |
+| `BMS_FORMATS` | no | all | Limit the languages/formats checked, comma-separated. An item matches when all its words appear in "<language> <format>": `english,telugu`, `3d,4dx`, `telugu 3d`. `all` or empty checks every format. Use it to send fewer requests if BookMyShow starts refusing them. |
 | `BMS_SCREEN_FILTER` | no | `off` | `on` limits ALLU to Dolby Cinema or Screen 1 (the old project's rule). Prasads is never screen-filtered. |
 | `FAST_FILLING_LEVEL` | no | `2` | `2` alerts on a drop to FILLING FAST or ALMOST FULL. `1` alerts only on a drop to ALMOST FULL. |
 | `AUTO_OPEN` | no | `false` | see [Auto-open](#auto-open) |
@@ -187,6 +208,7 @@ Safety rules:
 |---|---|
 | `Configuration error: BMS_URL is not set` | Add the `BMS_URL` variable (section 5). |
 | `HTTP 403 for date …` | BookMyShow refused the automated request. The monitor does not bypass this. Earlier state is kept and the next run tries again. If it persists, GitHub's IP range may be blocked. Running locally (`python main.py`) shows whether it's IP-specific. |
+| Many `No data for … <format>` lines / HTTP 403 or 429 since all formats are checked | Too many requests per check. Set `BMS_FORMATS` to the languages/formats you care about (e.g. `english,telugu`). |
 | `status=NOT_OPEN, 0 show(s)` | Bookings for that date haven't opened yet. You'll get `📅 BOOKINGS OPEN` and new-show alerts when they do. |
 | `0 show(s) at target theatres` while the date is open | Check the venue/screen lines in the log. If the venue name doesn't contain "allu"/"prasad", set `BMS_THEATRES` to a substring that matches. |
 | No new-screen alerts at Prasads | BMS often gives Prasads an empty `screenAttr` or only a format label. See the log line `screen='…'`. |

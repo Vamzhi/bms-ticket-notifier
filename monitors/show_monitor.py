@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 
 from config import TIME_PERIODS, Settings, Theatre
 from models import Event, ShowInfo
-from monitors.common import fmt_date, short_venue, show_lines
+from monitors.common import fmt_date, short_venue, show_lines, show_summary
 from storage.state_manager import State, is_baseline, iso, parse_iso
 
 # Optional screen filter (BMS_SCREEN_FILTER=on), ported from the old project.
@@ -115,7 +115,7 @@ def detect_new_shows(state: State, shows: list[ShowInfo], date_code: str,
                 f"Movie: {movie or 'Unknown'}",
                 f"Date: {fmt_date(date_code)}",
                 "Shows:",
-            ] + [f"  {s.time} | {s.screen_attr or 'Screen not specified'}" for s in vshows]
+            ] + [show_summary(s) for s in vshows]
             events.append(Event(
                 kind="new_show",
                 event_id="new_show|" + ",".join(sorted(s.key for s in vshows)),
@@ -164,7 +164,9 @@ def detect_removed_venues(state: State, shows: list[ShowInfo], date_code: str,
                    f"Movie: {movie or 'Unknown'}",
                    f"Date: {fmt_date(date_code)}",
                    "No longer listed:"]
-                  + [f"  {e.get('time') or '-'} | {e.get('screen') or 'Screen not specified'}"
+                  + ["  " + " | ".join(p for p in (
+                        e.get("time") or "-", e.get("format") or "",
+                        e.get("screen") or "Screen not specified") if p)
                      for e in entries]
                   + ["You'll get 🔁 SHOWS BACK if they return."],
             date_code=date_code))
@@ -196,8 +198,7 @@ def detect_returned_shows(state: State, shows: list[ShowInfo], date_code: str,
             lines = [f"Theatre: {first.venue_name}",
                      f"Movie: {movie or 'Unknown'}",
                      f"Date: {fmt_date(date_code)}",
-                     "Shows:"] + [f"  {s.time} | {s.screen_attr or 'Screen not specified'}"
-                                  for s in vshows]
+                     "Shows:"] + [show_summary(s) for s in vshows]
         events.append(Event(
             kind="returned",
             event_id="returned|" + ",".join(sorted(s.key for s in vshows)) + f"|{since}",

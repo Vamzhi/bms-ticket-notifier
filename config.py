@@ -13,6 +13,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from urllib.parse import urlparse
 
+from models import FormatInfo
 from providers.bms_showtimes import parse_bms_url
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -107,6 +108,9 @@ class Settings:
     dates: list[str] = field(default_factory=lambda: _list(None, DEFAULT_DATES))
     theatres: list[Theatre] = field(default_factory=lambda: parse_theatres(None))
     time_periods: list[str] = field(default_factory=lambda: _list(None, DEFAULT_TIMES))
+    # BMS_FORMATS: empty = every language/format. Otherwise comma-separated
+    # items; an item matches when all its words appear in "<language> <format>".
+    formats: list[str] = field(default_factory=list)
     screen_filter: bool = False
     fast_filling_level: int = 2
     auto_open: bool = False
@@ -132,6 +136,13 @@ class Settings:
     @property
     def movie_slug(self) -> str:
         return movie_slug(self.bms_url)
+
+    def wants_format(self, fmt: FormatInfo) -> bool:
+        if not self.formats:
+            return True
+        text = fmt.label.casefold()
+        return any(all(word in text for word in item.casefold().split())
+                   for item in self.formats)
 
     def urls(self) -> list[str]:
         return list(self.bms_urls) or ([self.bms_url] if self.bms_url.strip() else [])
@@ -192,6 +203,7 @@ class Settings:
             dates=_list(e.get("BMS_DATES"), DEFAULT_DATES),
             theatres=parse_theatres(e.get("BMS_THEATRES")),
             time_periods=[p.lower() for p in _list(e.get("BMS_TIME"), DEFAULT_TIMES)],
+            formats=[f for f in _list(e.get("BMS_FORMATS"), "") if f.lower() != "all"],
             screen_filter=_bool(e.get("BMS_SCREEN_FILTER"), False),
             fast_filling_level=_int(e.get("FAST_FILLING_LEVEL"), 2, "FAST_FILLING_LEVEL"),
             auto_open=_bool(e.get("AUTO_OPEN"), False),

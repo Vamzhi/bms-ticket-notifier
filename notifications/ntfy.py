@@ -87,7 +87,8 @@ class NtfyNotifier:
 
     def click_url(self, event: Event) -> str:
         if event.session_id:
-            url = seat_layout_url(self.region_slug, self.event_code, event.venue_code,
+            url = seat_layout_url(self.region_slug, event.event_code or self.event_code,
+                                  event.venue_code,
                                   event.session_id, event.date_code)
             if url:
                 return url
