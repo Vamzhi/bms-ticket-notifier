@@ -5,16 +5,107 @@
     "20261219": "BOOKABLE",
     "20261220": "BOOKABLE"
   },
-  "last_run": "2026-12-11T07:40:56Z",
+  "last_run": "2026-12-11T07:45:55Z",
   "last_success": {
-    "20261217": "2026-12-11T07:31:16Z",
+    "20261217": "2026-12-11T07:45:55Z",
     "20261218": "2026-12-11T07:40:56Z",
-    "20261219": "2026-12-11T07:31:16Z",
+    "20261219": "2026-12-11T07:45:55Z",
     "20261220": "2026-12-11T07:40:56Z"
   },
-  "notified": {},
+  "notified": {
+    "new_show|AMBH|122911|20261219": "2026-12-11T07:45:55Z",
+    "new_show|AMBH|122912|20261219": "2026-12-11T07:45:55Z",
+    "new_show|AMBH|122914|20261219": "2026-12-11T07:45:55Z"
+  },
   "seats": {},
   "shows": {
+    "AMBH|122911|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "2"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "0"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-11T07:45:55Z",
+      "last_seen": "2026-12-11T07:45:55Z",
+      "missing_since": null,
+      "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
+      "session_id": "122911",
+      "time": "10:20 AM",
+      "time_code": "1020",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|122912|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "2"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "0"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-11T07:45:55Z",
+      "last_seen": "2026-12-11T07:45:55Z",
+      "missing_since": null,
+      "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
+      "session_id": "122912",
+      "time": "01:35 PM",
+      "time_code": "1335",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|122914|20261219": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "2"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T07:45:55Z",
+          "status": "0"
+        }
+      },
+      "date": "20261219",
+      "first_seen": "2026-12-11T07:45:55Z",
+      "last_seen": "2026-12-11T07:45:55Z",
+      "missing_since": null,
+      "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
+      "session_id": "122914",
+      "time": "07:55 PM",
+      "time_code": "1955",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
     "PRHN|259257|20261218": {
       "categories": {
         "GOLD": {
@@ -63,7 +154,7 @@
       },
       "date": "20261217",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-11T07:31:16Z",
+      "last_seen": "2026-12-11T07:45:55Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259271",
@@ -82,7 +173,7 @@
       },
       "date": "20261219",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-11T07:31:16Z",
+      "last_seen": "2026-12-11T07:45:55Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259425",
@@ -101,7 +192,7 @@
       },
       "date": "20261219",
       "first_seen": "2026-12-09T19:59:18Z",
-      "last_seen": "2026-12-11T07:31:16Z",
+      "last_seen": "2026-12-11T07:45:55Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259427",
@@ -150,6 +241,16 @@
     }
   },
   "venues": {
+    "AMBH": {
+      "first_seen": "2026-12-11T07:45:55Z",
+      "name": "AMB Cinemas: Gachibowli",
+      "screens": {
+        "barco flagship laser dolby atmos": {
+          "first_seen": "2026-12-11T07:45:55Z",
+          "label": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+        }
+      }
+    },
     "PRHN": {
       "first_seen": "2026-12-09T19:22:06Z",
       "name": "Prasads Multiplex: Hyderabad",
