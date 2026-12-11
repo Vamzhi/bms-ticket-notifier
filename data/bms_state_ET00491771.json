@@ -5,10 +5,32 @@
     "20261219": "BOOKABLE",
     "20261220": "BOOKABLE"
   },
-  "last_run": "2026-12-11T18:25:46Z",
+  "formats": {
+    "ET00491771": {
+      "first_seen": "2026-12-11T18:35:47Z",
+      "label": "English 2D"
+    },
+    "ET00491775": {
+      "first_seen": "2026-12-11T18:35:47Z",
+      "label": "Hindi 2D"
+    },
+    "ET00526390": {
+      "first_seen": "2026-12-11T18:35:47Z",
+      "label": "English HDR By Barco"
+    },
+    "ET00526391": {
+      "first_seen": "2026-12-11T18:35:47Z",
+      "label": "English 4DX"
+    },
+    "ET00526402": {
+      "first_seen": "2026-12-11T18:35:47Z",
+      "label": "English EPIQ"
+    }
+  },
+  "last_run": "2026-12-11T18:35:47Z",
   "last_success": {
     "20261217": "2026-12-11T18:25:46Z",
-    "20261218": "2026-12-11T18:25:46Z",
+    "20261218": "2026-12-11T18:35:47Z",
     "20261219": "2026-12-11T18:20:53Z",
     "20261220": "2026-12-11T18:25:46Z"
   },
@@ -28,6 +50,68 @@
   },
   "seats": {},
   "shows": {
+    "AMBH|122572|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "1"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "0"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526390",
+      "first_seen": "2026-12-11T18:35:47Z",
+      "format": "English HDR By Barco",
+      "last_seen": "2026-12-11T18:35:47Z",
+      "missing_since": null,
+      "screen": "HDR BY BARCO",
+      "session_id": "122572",
+      "time": "04:25 PM",
+      "time_code": "1625",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
+    "AMBH|122677|20261218": {
+      "categories": {
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "1"
+        },
+        "LOUNGERS": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "1"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526390",
+      "first_seen": "2026-12-11T18:35:47Z",
+      "format": "English HDR By Barco",
+      "last_seen": "2026-12-11T18:35:47Z",
+      "missing_since": null,
+      "screen": "HDR BY BARCO",
+      "session_id": "122677",
+      "time": "10:45 PM",
+      "time_code": "2245",
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH"
+    },
     "AMBH|122726|20261218": {
       "categories": {
         "GOLD": {
@@ -47,8 +131,10 @@
         }
       },
       "date": "20261218",
+      "event_code": "ET00491771",
       "first_seen": "2026-12-11T07:55:41Z",
-      "last_seen": "2026-12-11T18:25:46Z",
+      "format": "English 2D",
+      "last_seen": "2026-12-11T18:35:47Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "122726",
@@ -76,8 +162,10 @@
         }
       },
       "date": "20261218",
+      "event_code": "ET00491771",
       "first_seen": "2026-12-11T07:55:41Z",
-      "last_seen": "2026-12-11T18:25:46Z",
+      "format": "English 2D",
+      "last_seen": "2026-12-11T18:35:47Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "122727",
@@ -105,8 +193,10 @@
         }
       },
       "date": "20261218",
+      "event_code": "ET00491771",
       "first_seen": "2026-12-11T07:55:41Z",
-      "last_seen": "2026-12-11T18:25:46Z",
+      "format": "English 2D",
+      "last_seen": "2026-12-11T18:35:47Z",
       "missing_since": null,
       "screen": "BARCO FLAGSHIP LASER DOLBY ATMOS",
       "session_id": "122907",
@@ -298,8 +388,10 @@
         }
       },
       "date": "20261218",
+      "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-11T18:25:46Z",
+      "format": "English 2D",
+      "last_seen": "2026-12-11T18:35:47Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259257",
@@ -317,13 +409,78 @@
         }
       },
       "date": "20261218",
+      "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
-      "last_seen": "2026-12-11T18:25:46Z",
+      "format": "English 2D",
+      "last_seen": "2026-12-11T18:35:47Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259260",
       "time": "05:20 PM",
       "time_code": "1720",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259262|20261218": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "1"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526390",
+      "first_seen": "2026-12-11T18:35:47Z",
+      "format": "English HDR By Barco",
+      "last_seen": "2026-12-11T18:35:47Z",
+      "missing_since": null,
+      "screen": "PCX HDR by BARCO",
+      "session_id": "259262",
+      "time": "08:30 AM",
+      "time_code": "0830",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259264|20261218": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "1"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526390",
+      "first_seen": "2026-12-11T18:35:47Z",
+      "format": "English HDR By Barco",
+      "last_seen": "2026-12-11T18:35:47Z",
+      "missing_since": null,
+      "screen": "PCX HDR by BARCO",
+      "session_id": "259264",
+      "time": "02:25 PM",
+      "time_code": "1425",
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN"
+    },
+    "PRHN|259266|20261218": {
+      "categories": {
+        "EXECUTIVE": {
+          "price": "295.00",
+          "since": "2026-12-11T18:35:47Z",
+          "status": "1"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526390",
+      "first_seen": "2026-12-11T18:35:47Z",
+      "format": "English HDR By Barco",
+      "last_seen": "2026-12-11T18:35:47Z",
+      "missing_since": null,
+      "screen": "PCX HDR by BARCO",
+      "session_id": "259266",
+      "time": "08:20 PM",
+      "time_code": "2020",
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN"
     },
@@ -431,6 +588,10 @@
         "barco flagship laser dolby atmos": {
           "first_seen": "2026-12-11T07:45:55Z",
           "label": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+        },
+        "hdr by barco": {
+          "first_seen": "2026-12-11T18:35:47Z",
+          "label": "HDR BY BARCO"
         }
       }
     },
@@ -438,6 +599,10 @@
       "first_seen": "2026-12-09T19:22:06Z",
       "name": "Prasads Multiplex: Hyderabad",
       "screens": {
+        "pcx hdr by barco": {
+          "first_seen": "2026-12-11T18:35:47Z",
+          "label": "PCX HDR by BARCO"
+        },
         "pcx screen": {
           "first_seen": "2026-12-09T19:22:06Z",
           "label": "PCX Screen"
