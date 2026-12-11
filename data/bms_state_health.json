@@ -7,10 +7,10 @@
     "last_ok": "2026-12-11T02:40:58Z"
   },
   "ET00491771": {
-    "blocked_alerted": true,
-    "blocked_at": "2026-12-11T03:01:29Z",
-    "failing_since": "2026-12-11T02:40:58Z",
+    "blocked_alerted": false,
+    "blocked_at": null,
+    "failing_since": null,
     "heartbeat": "2026-12-10",
-    "last_ok": "2026-12-11T02:35:39Z"
+    "last_ok": "2026-12-11T03:15:51Z"
   }
 }
