@@ -65,10 +65,10 @@
       "label": "Telugu 3D"
     }
   },
-  "last_run": "2026-12-12T14:35:39Z",
+  "last_run": "2026-12-12T15:21:02Z",
   "last_success": {
-    "20261217": "2026-12-12T14:35:39Z",
-    "20261218": "2026-12-12T14:35:39Z",
+    "20261217": "2026-12-12T15:21:02Z",
+    "20261218": "2026-12-12T15:21:02Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
   },
@@ -76,6 +76,7 @@
     "back|ACEV|27308|20261219|RECLINERS:0>1": "2026-12-09T20:57:09Z",
     "back|ACEV|27310|20261219|RECLINERS:0>1": "2026-12-09T20:57:09Z",
     "back|ACEV|27312|20261220|RECLINERS:0>1": "2026-12-09T20:52:06Z",
+    "back|AMBH|122554|20261217|GOLD:0>1": "2026-12-12T15:21:02Z",
     "back|AMBH|122560|20261218|GOLD:0>1": "2026-12-12T07:16:01Z",
     "back|AMBH|122929|20261217|GOLD:0>1": "2026-12-12T14:29:19Z",
     "filling|ACEV|27287|20261217|GOLD:2>1": "2026-12-10T01:46:29Z",
@@ -107,6 +108,7 @@
     "sold_out|ACEV|27312|20261220|RECLINERS:1>0": "2026-12-09T20:54:37Z",
     "sold_out|ACEV|27313|20261220|RECLINERS:1>0": "2026-12-10T01:46:29Z",
     "sold_out|AMBH|122560|20261218|GOLD:1>0": "2026-12-12T07:25:38Z",
+    "sold_out|AMBH|122929|20261217|GOLD:1>0": "2026-12-12T15:21:02Z",
     "sold_out|PRHN|259349|20261217|EXECUTIVE:1>0": "2026-12-10T19:15:51Z",
     "venue_removed|AMBH|20261218|2026-12-11T15:15:54Z": "2026-12-11T15:15:54Z",
     "venue_removed|PRHN|20261217|2026-12-12T14:29:19Z": "2026-12-12T14:29:19Z"
@@ -135,7 +137,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122551",
@@ -166,7 +168,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122553",
@@ -179,8 +181,8 @@
       "categories": {
         "GOLD": {
           "price": "295.00",
-          "since": "2026-12-11T18:31:13Z",
-          "status": "0"
+          "since": "2026-12-12T15:21:02Z",
+          "status": "1"
         },
         "LOUNGERS": {
           "price": "295.00",
@@ -197,7 +199,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122554",
@@ -228,7 +230,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122559",
@@ -259,7 +261,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122560",
@@ -414,7 +416,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122678",
@@ -489,8 +491,8 @@
       "categories": {
         "GOLD": {
           "price": "295.00",
-          "since": "2026-12-12T14:29:19Z",
-          "status": "1"
+          "since": "2026-12-12T15:21:02Z",
+          "status": "0"
         },
         "LOUNGERS": {
           "price": "295.00",
@@ -507,7 +509,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122929",
@@ -528,7 +530,7 @@
       "event_code": "ET00439706",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "VIP SCREEN",
       "session_id": "123913",
@@ -675,7 +677,7 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-12T14:35:39Z",
+      "last_seen": "2026-12-12T15:21:02Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259309",
