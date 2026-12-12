@@ -50,6 +50,9 @@ class RunResult:
     events: list[Event] = field(default_factory=list)
     sent: list[Event] = field(default_factory=list)
     suppressed: int = 0
+    # Failures that are not BookMyShow refusing/unreachable (exceptions,
+    # unexpected response shape, corrupt state). Only these fail the run.
+    hard_errors: int = 0
 
 
 # Minimum gap between BookMyShow requests, so a check is not a burst.
@@ -107,6 +110,7 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
             data = fetcher(date_code)
         except Exception as exc:  # one date must never stop the others
             log.error("Fetch for %s raised %s", date_code, type(exc).__name__)
+            result.hard_errors += 1
             data = None
         if not data or not isinstance(data, dict):
             log.warning("No data for %s: previous state kept unchanged", date_code)
@@ -121,11 +125,14 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
         except Exception as exc:  # unexpected response shape
             log.error("Could not parse response for %s (%s): previous state kept",
                       date_code, type(exc).__name__)
+            result.hard_errors += 1
             result.failed_dates.append(date_code)
             continue
 
-        shows = _fetch_all_formats(settings, fetcher, data, formats, date_code, date_status)
+        shows, hard = _fetch_all_formats(settings, fetcher, data, formats, date_code,
+                                         date_status)
         if shows is None:
+            result.hard_errors += hard
             result.failed_dates.append(date_code)
             continue
 
@@ -185,8 +192,17 @@ def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,
             record_notified(state, ev.event_id, now)
 
     if not result.ok_dates:
-        log.error("Every date failed (%s). State not modified.", ", ".join(result.failed_dates))
-        result.exit_code = 1
+        if result.hard_errors:
+            log.error("Every date failed (%s). State not modified.",
+                      ", ".join(result.failed_dates))
+            result.exit_code = 1
+        else:
+            # BookMyShow refused or was unreachable (e.g. HTTP 403 for this
+            # runner's IP). Expected now and then: the next run retries, and
+            # the health alert covers a lasting outage. Not a failed run.
+            log.warning("Every date failed (%s): BookMyShow refused or unreachable. "
+                        "State not modified; the next run retries.",
+                        ", ".join(result.failed_dates))
         return result
 
     state["last_run"] = iso(now)
@@ -216,12 +232,13 @@ def _primary_format(settings: Settings) -> FormatInfo:
 
 def _fetch_all_formats(settings: Settings, fetcher: Fetcher, data: dict[str, Any],
                        formats: list[FormatInfo], date_code: str,
-                       date_status: str | None) -> list[ShowInfo] | None:
+                       date_status: str | None) -> tuple[list[ShowInfo] | None, bool]:
     """Shows of every wanted language/format for one date, tagged by format.
 
     ``data`` is the already-fetched response for the URL's own code. Returns
-    None if any format fails, so a partial picture never looks like removed
-    shows.
+    ``(None, hard)`` if any format fails, so a partial picture never looks like
+    removed shows; ``hard`` is False when BookMyShow just returned no data
+    (refused/unreachable) and True for exceptions or an unexpected shape.
     """
     primary = next((f for f in formats if f.event_code == settings.event_code),
                    _primary_format(settings))
@@ -242,17 +259,17 @@ def _fetch_all_formats(settings: Settings, fetcher: Fetcher, data: dict[str, Any
             except Exception as exc:
                 log.error("Fetch for %s %s raised %s", date_code, f.label,
                           type(exc).__name__)
-                resp = None
+                return None, True
             if not resp or not isinstance(resp, dict):
                 log.warning("No data for %s %s (%s): previous state kept unchanged",
                             date_code, f.label, f.event_code)
-                return None
+                return None, False
         try:
             parsed = assign_date(bms.parse_shows(resp), date_code, date_status)
         except Exception as exc:
             log.error("Could not parse %s %s (%s): previous state kept",
                       date_code, f.label, type(exc).__name__)
-            return None
+            return None, True
         kept = filter_shows(parsed, settings)
         for s in kept:
             s.event_code, s.format_label = f.event_code, f.label
@@ -260,7 +277,7 @@ def _fetch_all_formats(settings: Settings, fetcher: Fetcher, data: dict[str, Any
         if formats:
             log.info("   %s (%s): %d show(s) at target theatres", f.label or "-",
                      f.event_code, len(kept))
-    return list(shows.values())
+    return list(shows.values()), False
 
 
 def _log_screens(shows: list[ShowInfo]) -> None:
@@ -301,8 +318,11 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
     """Run ``count`` checks, starting ``interval`` seconds apart.
 
     Exit code 1 only when every check in the run failed for every movie (the
-    monitor saw nothing at all); partial failures are logged and covered by
-    the health alerts, so they don't mark the GitHub run as failed.
+    monitor saw nothing at all) *and* something other than BookMyShow refusing
+    requests went wrong (an exception, an unexpected response, corrupt state).
+    Refusals (e.g. HTTP 403 for this runner's IP) and partial failures are
+    logged, flagged with a GitHub warning annotation, and covered by the health
+    alerts, so they don't mark the GitHub run as failed.
 
     If two checks in a row fail for every movie (BookMyShow refusing requests),
     the rest of this run is skipped instead of hammering the site; the next
@@ -313,6 +333,7 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
     health = load_health(health_path) if health_path else {}
     start = clock()
     any_check_ok = False
+    worst = 0
     refused_in_a_row = 0
     for i in range(count):
         if i:
@@ -321,6 +342,7 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
             log.info("── Check %d of %d ──", i + 1, count)
         check = run_movies(movies, health=health, **dict(run_kwargs))
         any_check_ok = any_check_ok or not check.all_failed
+        worst = max(worst, check.code)
         if health_path:
             try:
                 save_health(health_path, health)
@@ -332,7 +354,14 @@ def run_loop(movies: list[Settings], count: int, interval: int, *,
                         "checks in this run. The next scheduled run will try again.",
                         refused_in_a_row)
             break
-    return 0 if any_check_ok else 1
+    if any_check_ok:
+        return 0
+    if worst:
+        return 1
+    # GitHub Actions shows this as a yellow annotation on the run.
+    print("::warning::BookMyShow refused every request this run (likely blocking this "
+          "runner's IP). State kept; the next run retries.", flush=True)
+    return 0
 
 
 @dataclass
@@ -390,6 +419,10 @@ def _health_alerts(health: dict[str, Any], settings: Settings, notifier: NtfyNot
     except Exception:
         log.exception("Sending health alert failed")
         return
+    for ev in events:
+        if ev not in sent and ev.kind in ("blocked", "recovered"):
+            log.error("Health alert not delivered (%s): %s. Retrying next run.",
+                      ev.kind, ev.title)
     mark_sent(health, settings.event_code, sent, now)
 
 

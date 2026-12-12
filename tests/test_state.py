@@ -98,7 +98,9 @@ def test_all_dates_failed_does_not_write_state(harness):
     raw = harness.state_manager.path.read_text(encoding="utf-8")
     harness.data = {"20261217": None, "20261218": None}
     r = harness.run()
-    assert r.exit_code == 1
+    # BookMyShow refusing (fetch returns None) is not a failed run.
+    assert r.exit_code == 0 and r.hard_errors == 0
+    assert r.failed_dates == ["20261217", "20261218"]
     assert harness.state_manager.path.read_text(encoding="utf-8") == raw
 
 

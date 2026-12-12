@@ -88,7 +88,7 @@ DRY_RUN=true
 Run one pass:
 
 ```bash
-python main.py          # exit 0 = ok, 1 = all dates failed / state unreadable, 2 = config error
+python main.py          # exit 0 = ok or BookMyShow refused (warning), 1 = every check hit an error / state unreadable, 2 = config error
 python -m pytest -v     # offline unit tests (no network)
 ```
 
