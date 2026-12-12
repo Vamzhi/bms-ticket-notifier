@@ -9,7 +9,7 @@
   "ET00491771": {
     "blocked_alerted": false,
     "blocked_at": null,
-    "failing_since": null,
+    "failing_since": "2026-12-12T08:11:00Z",
     "heartbeat": "2026-12-12",
     "last_ok": "2026-12-12T08:05:39Z"
   }
