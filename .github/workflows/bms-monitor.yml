@@ -34,27 +34,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Did the laptop check recently?
-        id: laptop
-        # scripts/laptop_run.ps1 pushes data/laptop_heartbeat.json on every check.
-        # While it's under 6 minutes old the laptop is covering, so skip GitHub's
-        # check (no double alerts; BookMyShow often blocks GitHub anyway).
-        run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, datetime as dt
-          try:
-              seen = json.load(open("data/laptop_heartbeat.json"))["last_seen"]
-              age = dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(
-                  seen, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-              fresh = age < dt.timedelta(minutes=6)
-          except Exception:
-              fresh = False
-          print(f"fresh={'true' if fresh else 'false'}")
-          PY
-          cat "$GITHUB_OUTPUT"
-
       - name: Run monitor
-        if: steps.laptop.outputs.fresh != 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
