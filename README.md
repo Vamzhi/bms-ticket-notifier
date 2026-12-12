@@ -19,7 +19,7 @@ No paid APIs, hosting or databases are used. You need Python, `requests`, GitHub
 | – | Shows back (a show missing for 15+ min is listed again, e.g. a theatre re-listing) | `🔁 3 SHOWS BACK: ALLU CINEMAS` | 5 | repeat, movie | Active |
 | – | Shows removed (a theatre had shows for a future date and now lists none) | `🚫 SHOWS REMOVED: ALLU CINEMAS` | 3 | no_entry_sign | Active. Not sent for today's date, when shows drop off as they start |
 | – | Bookings open for a date | `📅 BOOKINGS OPEN: Thu, 17 Dec 2026` | 5 | date | Active |
-| – | Monitor not checking (every check failed for 15 min, e.g. BookMyShow blocking) | `⚠️ MONITOR NOT CHECKING: <movie>` | 5 | warning | Active. Repeats every 2 h while it lasts |
+| – | Monitor not checking (every check failed for 10 min, e.g. BookMyShow blocking) | `⚠️ MONITOR NOT CHECKING: <movie>` | 5 | warning | Active. Repeats every 30 min while it lasts |
 | – | Monitor working again | `✅ MONITOR BACK: <movie>` | 4 | white_check_mark | Active |
 | – | Daily "still running" check-in (first check after 09:00 IST) | `💚 Monitor running: <movie>` | 2 | green_heart | Active. If it stops arriving, the schedule has stopped |
 | – | Sold out / more availability | `🔴 SOLD OUT` / `🟢 MORE AVAILABILITY` | 3 / 4 | no_entry / green_circle | Active |

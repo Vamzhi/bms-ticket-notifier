@@ -24,8 +24,12 @@ from storage.state_manager import iso, parse_iso
 log = logging.getLogger(__name__)
 
 IST = timezone(timedelta(hours=5, minutes=30))
-BLOCKED_AFTER = timedelta(minutes=15)
-REMIND_EVERY = timedelta(hours=2)
+# Short on purpose: seats can open and sell out within minutes while the
+# monitor is blind (12 Dec: blocked 16:31, PCX seats opened 17:37, one alert
+# at 16:50 and then silence for 2 h). Two failed 5-minute runs alert, and the
+# alert repeats every 30 minutes until checks work again.
+BLOCKED_AFTER = timedelta(minutes=10)
+REMIND_EVERY = timedelta(minutes=30)
 HEARTBEAT_HOUR = 9
 
 Health = dict[str, Any]
@@ -97,11 +101,12 @@ def check_health(health: Health, key: str, movie: str, ok: bool,
         return [Event(
             kind="blocked", event_id=f"blocked|{key}|{iso(now)}",
             title=f"⚠️ MONITOR NOT CHECKING: {movie}",
-            lines=[f"Every check for {movie} has failed since {_ist(since)}.",
+            lines=[f"Every check for {movie} has failed since {_ist(since)} "
+                   f"({int((now - since).total_seconds() // 60)} min).",
                    f"Last successful check: {_ist(last_ok)}." if last_ok else
                    "No successful check yet.",
                    "BookMyShow may be blocking GitHub. Until you get ✅ MONITOR BACK, "
-                   "check BookMyShow yourself."])]
+                   "check BookMyShow yourself. This repeats every 30 min."])]
     return []
 
 

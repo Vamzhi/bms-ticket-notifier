@@ -29,13 +29,15 @@ def fail_for(health, start, minutes):
     return out
 
 
-def test_blocked_only_after_15_minutes_then_reminds_every_2_hours():
+def test_blocked_only_after_10_minutes_then_reminds_every_30_minutes():
     h = {}
-    assert fail_for(h, EARLY, 14) == []
-    evs = fail_for(h, EARLY + 15 * MIN, 0)
+    assert fail_for(h, EARLY, 9) == []
+    evs = fail_for(h, EARLY + 10 * MIN, 0)
     assert kinds(evs) == ["blocked"] and "Dune" in evs[0].title
-    assert fail_for(h, EARLY + 16 * MIN, 100) == []  # no spam
-    assert kinds(fail_for(h, EARLY + 135 * MIN, 0)) == ["blocked"]
+    assert "(10 min)" in evs[0].message
+    assert fail_for(h, EARLY + 11 * MIN, 28) == []  # no spam
+    again = fail_for(h, EARLY + 40 * MIN, 0)
+    assert kinds(again) == ["blocked"] and "(40 min)" in again[0].message
 
 
 def test_recovered_after_blocked_and_brief_glitch_is_silent():
@@ -44,15 +46,15 @@ def test_recovered_after_blocked_and_brief_glitch_is_silent():
     evs = check_health(h, "ET1", "Dune", True, EARLY + 20 * MIN)
     assert kinds(evs) == ["recovered"]
     mark_sent(h, "ET1", evs, EARLY + 20 * MIN)
-    # A short failure (< 15 min) never alerts, and recovery from it is silent.
+    # A short failure (< 10 min) never alerts, and recovery from it is silent.
     assert fail_for(h, EARLY + 30 * MIN, 5) == []
     assert check_health(h, "ET1", "Dune", True, EARLY + 40 * MIN) == []
 
 
 def test_unsent_blocked_alert_is_retried():
     h = {}
-    fail_for(h, EARLY, 14)
-    t = EARLY + 15 * MIN
+    fail_for(h, EARLY, 9)
+    t = EARLY + 10 * MIN
     assert kinds(check_health(h, "ET1", "Dune", False, t)) == ["blocked"]
     # Not marked sent (ntfy failed) -> next check tries again.
     assert kinds(check_health(h, "ET1", "Dune", False, t + MIN)) == ["blocked"]
