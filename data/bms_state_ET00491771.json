@@ -33,9 +33,9 @@
       "label": "English EPIQ"
     }
   },
-  "last_run": "2026-12-12T09:31:12Z",
+  "last_run": "2026-12-12T09:35:37Z",
   "last_success": {
-    "20261217": "2026-12-12T09:31:12Z",
+    "20261217": "2026-12-12T09:35:37Z",
     "20261218": "2026-12-12T09:15:52Z",
     "20261219": "2026-12-11T18:55:39Z",
     "20261220": "2026-12-11T18:55:39Z"
@@ -82,7 +82,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:45:55Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-12T09:31:12Z",
+      "last_seen": "2026-12-12T09:35:37Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122558",
@@ -394,7 +394,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:45:55Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-12T09:31:12Z",
+      "last_seen": "2026-12-12T09:35:37Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259268",
@@ -415,7 +415,7 @@
       "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-12T09:31:12Z",
+      "last_seen": "2026-12-12T09:35:37Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259271",
