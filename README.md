@@ -132,6 +132,8 @@ Go to **Settings → Secrets and variables → Actions → Secrets → New repos
 |---|---|---|
 | `NTFY_TOPIC` | yes | `bms-yourname-8f3k2q` |
 | `NTFY_TOKEN` | no | `tk_abc123...` (only for protected topics) |
+| `TELEGRAM_BOT_TOKEN` | no | `123456:ABC...` from @BotFather. With `TELEGRAM_CHAT_ID`, every alert is also posted to Telegram. |
+| `TELEGRAM_CHAT_ID` | no | `@yourchannel` (public channel) or `-100…` (private channel id). Add the bot to the channel as an admin with *Post messages*. |
 
 ## 5. GitHub Variables
 

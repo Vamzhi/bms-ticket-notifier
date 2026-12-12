@@ -31,6 +31,7 @@ from monitors.seat_monitor import SeatProvider, UnavailableSeatProvider, run_sea
 from monitors.show_monitor import (assign_date, detect_new_shows, detect_removed_venues,
                                    detect_returned_shows, filter_shows)
 from notifications.ntfy import NtfyNotifier
+from notifications.telegram import TelegramSender
 from providers import bms_showtimes as bms
 from storage.state_manager import (
     StateCorruptError, StateManager, apply_date_snapshot, is_baseline,
@@ -82,7 +83,9 @@ def make_notifier(settings: Settings) -> NtfyNotifier:
         dry_run=settings.dry_run, bms_url=settings.bms_url,
         region_slug=settings.region_slug, event_code=settings.event_code,
         limit=settings.push_limit, label_titles=settings.multi_movie,
-        movie_label=settings.movie_slug)
+        movie_label=settings.movie_slug,
+        telegram=(TelegramSender(settings.telegram_bot_token, settings.telegram_chat_id)
+                  if settings.telegram_bot_token and settings.telegram_chat_id else None))
 
 
 def run(settings: Settings, *, fetcher: Fetcher, notifier: NtfyNotifier,

@@ -19,6 +19,7 @@ from typing import Any, Callable
 import requests
 
 from models import Event
+from notifications.telegram import TelegramSender
 from providers.bms_showtimes import seat_layout_url
 
 log = logging.getLogger(__name__)
@@ -79,6 +80,8 @@ class NtfyNotifier:
     label_titles: bool = False
     movie_label: str = ""
     post: Callable[..., Any] = requests.post
+    # Optional second channel (Telegram). Gets every alert ntfy gets.
+    telegram: TelegramSender | None = None
 
     def title(self, title: str) -> str:
         if self.label_titles and self.movie_label:
@@ -122,9 +125,16 @@ class NtfyNotifier:
                      payload["title"], payload["priority"], payload.get("click"),
                      payload["message"])
             return True
+        ok = False
+        if self.telegram is not None:
+            ok = self.telegram.send(payload)
         if not self.topic:
-            log.warning("NTFY_TOPIC not set; skipping notification %r", payload["title"])
-            return False
+            if self.telegram is None:
+                log.warning("NTFY_TOPIC not set; skipping notification %r", payload["title"])
+            return ok
+        return self._publish_ntfy(payload) or ok
+
+    def _publish_ntfy(self, payload: dict[str, Any]) -> bool:
         try:
             resp = self.post(self.server.rstrip("/"), json=payload,
                              headers=self.headers(), timeout=15)
