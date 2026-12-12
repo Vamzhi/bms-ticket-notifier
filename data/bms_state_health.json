@@ -1,7 +1,7 @@
 {
   "ET00439706": {
-    "blocked_alerted": false,
-    "blocked_at": null,
+    "blocked_alerted": true,
+    "blocked_at": "2026-12-12T02:31:08Z",
     "failing_since": "2026-12-12T02:10:57Z",
     "heartbeat": "2026-12-11",
     "last_ok": "2026-12-12T02:05:40Z"
@@ -9,7 +9,7 @@
   "ET00491771": {
     "blocked_alerted": false,
     "blocked_at": null,
-    "failing_since": null,
+    "failing_since": "2026-12-12T02:31:08Z",
     "heartbeat": "2026-12-11",
     "last_ok": "2026-12-12T02:25:41Z"
   }
