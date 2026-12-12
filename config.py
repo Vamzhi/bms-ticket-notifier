@@ -117,8 +117,6 @@ class Settings:
     ntfy_server: str = "https://ntfy.sh"
     ntfy_topic: str = ""
     ntfy_token: str = ""
-    telegram_bot_token: str = ""
-    telegram_chat_id: str = ""
     dry_run: bool = False
     state_file: Path = BASE_DIR / "data" / "bms_state.json"
     dedup_window_minutes: int = 30
@@ -212,8 +210,6 @@ class Settings:
             ntfy_server=(e.get("NTFY_SERVER", "").strip() or "https://ntfy.sh"),
             ntfy_topic=e.get("NTFY_TOPIC", "").strip(),
             ntfy_token=e.get("NTFY_TOKEN", "").strip(),
-            telegram_bot_token=e.get("TELEGRAM_BOT_TOKEN", "").strip(),
-            telegram_chat_id=e.get("TELEGRAM_CHAT_ID", "").strip(),
             dry_run=_bool(e.get("DRY_RUN"), False),
             state_file=Path(state_file) if state_file else BASE_DIR / "data" / "bms_state.json",
         )
