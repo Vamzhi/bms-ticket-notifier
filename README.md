@@ -167,43 +167,6 @@ The workflow `.github/workflows/bms-monitor.yml`:
 new-screen alerts are sent for shows that already exist. From the second run on, every change triggers an alert.
 To test notifications quickly, start with `DRY_RUN=true`, check the log, then remove the variable.
 
-## 7. Run on Android (Termux), recommended
-
-BookMyShow often refuses GitHub's servers (shared data-centre IPs), sometimes for hours. A phone on
-home Wi-Fi or mobile data looks like a normal user, so the phone does the checking. GitHub becomes a watchdog:
-
-- The phone checks every **3 minutes** and pushes its state plus `data/runner_heartbeat.json`.
-- Each GitHub run (still triggered by cron-job.org) reads that heartbeat. If it's more than 15 minutes
-  old you get **📵 PHONE MONITOR STOPPED**, repeated every 2 hours, and **✅ PHONE MONITOR BACK** when it returns.
-- While the phone is down (or before it's set up), GitHub runs the normal check itself as a fallback.
-
-**Setup (about 10 minutes):**
-
-1. Install **Termux** and **Termux:Boot** from **F-Droid** (the Play Store Termux is outdated). Open Termux:Boot once.
-2. Create a GitHub **fine-grained token**: Settings → Developer settings → Fine-grained tokens →
-   only this repository → *Contents: Read and write*. Treat it like a password.
-3. In Termux:
-   ```bash
-   pkg install -y git
-   git config --global credential.helper store
-   git clone https://github.com/Vamzhi/bms-ticket-notifier.git
-   # username: your GitHub username, password: the token (stored in ~/.git-credentials)
-   cd bms-ticket-notifier
-   bash scripts/termux_setup.sh
-   nano .env        # same values as your GitHub Secrets/Variables (see .env.example)
-   bash scripts/termux_run.sh && tail -n 40 ~/bms.log
-   ```
-   The test check should list shows with no `HTTP 403`, and a state commit should appear on GitHub.
-4. In Android settings, set **Battery → Unrestricted / Don't optimise** for Termux and Termux:Boot.
-   Keep the phone plugged in. Termux's notification should say *wake lock held*.
-
-**Networks:** any Wi-Fi or mobile data works, and switching mid-way just fails that one check.
-Office or public Wi-Fi may block BookMyShow; you then get ⚠️ MONITOR NOT CHECKING after 15 minutes.
-On mobile data, narrow `BMS_FORMATS` (in `.env.example`) to keep each check at a few requests.
-
-**Useful commands:** `tail -f ~/bms.log` (live log), `crontab -l` (schedule),
-`sv-enable crond` (restart cron after closing Termux), `git -C ~/bms-ticket-notifier pull` (update code).
-
 ## Auto-open
 
 There are two different things this could mean:
@@ -244,8 +207,7 @@ Safety rules:
 | Symptom | Fix |
 |---|---|
 | `Configuration error: BMS_URL is not set` | Add the `BMS_URL` variable (section 5). |
-| `HTTP 403 for date …` | BookMyShow refused the automated request. The monitor does not bypass this. Earlier state is kept and the next run tries again. If it persists, GitHub's IP range may be blocked: run it from a phone instead (section 7). |
-| `📵 PHONE MONITOR STOPPED` | Phone off, asleep, offline or Termux killed. Open Termux, check `tail ~/bms.log`, run `sv-enable crond`, and check battery settings. |
+| `HTTP 403 for date …` | BookMyShow refused the automated request. The monitor does not bypass this. Earlier state is kept and the next run tries again. If it persists, GitHub's IP range may be blocked. Running locally (`python main.py`) shows whether it's IP-specific. |
 | Many `No data for … <format>` lines / HTTP 403 or 429 since all formats are checked | Too many requests per check. Set `BMS_FORMATS` to the languages/formats you care about (e.g. `english,telugu`). |
 | `status=NOT_OPEN, 0 show(s)` | Bookings for that date haven't opened yet. You'll get `📅 BOOKINGS OPEN` and new-show alerts when they do. |
 | `0 show(s) at target theatres` while the date is open | Check the venue/screen lines in the log. If the venue name doesn't contain "allu"/"prasad", set `BMS_THEATRES` to a substring that matches. |

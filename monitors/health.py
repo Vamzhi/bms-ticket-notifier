@@ -100,8 +100,7 @@ def check_health(health: Health, key: str, movie: str, ok: bool,
             lines=[f"Every check for {movie} has failed since {_ist(since)}.",
                    f"Last successful check: {_ist(last_ok)}." if last_ok else
                    "No successful check yet.",
-                   "BookMyShow may be refusing this network (phone Wi-Fi/data or GitHub). "
-                   "Until you get ✅ MONITOR BACK, "
+                   "BookMyShow may be blocking GitHub. Until you get ✅ MONITOR BACK, "
                    "check BookMyShow yourself."])]
     return []
 

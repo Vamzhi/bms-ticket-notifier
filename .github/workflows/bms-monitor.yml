@@ -1,11 +1,5 @@
 name: BMS Seat Monitor
 
-# The phone (Termux, scripts/termux_run.sh) is the main checker: BookMyShow
-# often refuses GitHub's IPs. Each run here is a watchdog: it alerts when the
-# phone stops checking, and runs the normal check from GitHub only while the
-# phone is down (or not set up yet). Triggered by cron-job.org via
-# workflow_dispatch; the schedule below is a best-effort extra.
-
 on:
   schedule:
     # Every 5 minutes (GitHub's minimum; scheduled runs can start late or be skipped under load).
@@ -40,19 +34,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Check phone runner
-        id: watchdog
-        # If this step breaks, phone_ok is unset and the fallback check runs.
-        continue-on-error: true
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
-          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
-          DRY_RUN: ${{ vars.DRY_RUN }}
-        run: python watchdog.py
-
-      - name: Run monitor (fallback while the phone is down)
-        if: steps.watchdog.outputs.phone_ok != 'true'
+      - name: Run monitor
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
@@ -79,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/*.json
+          git add data/bms_state*.json
           if git diff --cached --quiet; then
             echo "State unchanged; nothing to commit."
             exit 0
