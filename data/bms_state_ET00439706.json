@@ -65,10 +65,10 @@
       "label": "Telugu 3D"
     }
   },
-  "last_run": "2026-12-13T05:31:08Z",
+  "last_run": "2026-12-13T05:55:37Z",
   "last_success": {
     "20261217": "2026-12-13T05:31:08Z",
-    "20261218": "2026-12-13T05:15:49Z",
+    "20261218": "2026-12-13T05:55:37Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
   },
@@ -231,7 +231,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-13T05:15:49Z",
+      "last_seen": "2026-12-13T05:55:37Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122559",
@@ -262,7 +262,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-13T05:15:49Z",
+      "last_seen": "2026-12-13T05:55:37Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122560",
@@ -417,7 +417,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-13T05:15:49Z",
+      "last_seen": "2026-12-13T05:55:37Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122678",
@@ -678,7 +678,7 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-13T05:15:49Z",
+      "last_seen": "2026-12-13T05:55:37Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259309",
