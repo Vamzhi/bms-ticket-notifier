@@ -33,15 +33,16 @@
       "label": "English EPIQ"
     }
   },
-  "last_run": "2026-12-13T03:10:51Z",
+  "last_run": "2026-12-13T03:20:52Z",
   "last_success": {
     "20261217": "2026-12-13T03:10:51Z",
-    "20261218": "2026-12-13T03:10:51Z",
+    "20261218": "2026-12-13T03:20:52Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
   },
   "notified": {
     "back|AMBH|122558|20261217|GOLD:0>1": "2026-12-12T14:01:30Z",
+    "back|AMBH|122572|20261218|GOLD:0>1": "2026-12-13T03:20:52Z",
     "filling|AMBH|122912|20261219|GOLD:2>1": "2026-12-11T15:10:52Z",
     "filling|AMBH|122914|20261219|GOLD:2>1": "2026-12-11T15:10:52Z",
     "improved|AMBH|122914|20261219|GOLD:1>2": "2026-12-11T15:15:54Z",
@@ -96,8 +97,8 @@
       "categories": {
         "GOLD": {
           "price": "295.00",
-          "since": "2026-12-12T18:46:02Z",
-          "status": "0"
+          "since": "2026-12-13T03:20:52Z",
+          "status": "1"
         },
         "LOUNGERS": {
           "price": "295.00",
@@ -114,7 +115,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-13T03:10:51Z",
+      "last_seen": "2026-12-13T03:20:52Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122572",
@@ -145,7 +146,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-13T03:10:51Z",
+      "last_seen": "2026-12-13T03:20:52Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122677",
@@ -332,7 +333,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-13T03:10:51Z",
+      "last_seen": "2026-12-13T03:20:52Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259262",
@@ -353,7 +354,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-13T03:10:51Z",
+      "last_seen": "2026-12-13T03:20:52Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259264",
@@ -374,7 +375,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-13T03:10:51Z",
+      "last_seen": "2026-12-13T03:20:52Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259266",
