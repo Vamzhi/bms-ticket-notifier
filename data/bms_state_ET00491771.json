@@ -28,15 +28,19 @@
       "first_seen": "2026-12-11T18:35:47Z",
       "label": "English 4DX"
     },
+    "ET00526401": {
+      "first_seen": "2026-12-14T09:55:40Z",
+      "label": "English DOLBY CINEMA 2D"
+    },
     "ET00526402": {
       "first_seen": "2026-12-11T18:35:47Z",
       "label": "English EPIQ"
     }
   },
-  "last_run": "2026-12-14T09:50:55Z",
+  "last_run": "2026-12-14T09:55:40Z",
   "last_success": {
     "20261217": "2026-12-14T09:50:55Z",
-    "20261218": "2026-12-14T09:46:05Z",
+    "20261218": "2026-12-14T09:55:40Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
   },
@@ -47,6 +51,8 @@
     "filling|AMBH|122914|20261219|GOLD:2>1": "2026-12-11T15:10:52Z",
     "filling|PRHN|259261|20261218|GOLD:2>1": "2026-12-13T19:20:59Z",
     "improved|AMBH|122914|20261219|GOLD:1>2": "2026-12-11T15:15:54Z",
+    "new_show|ALUC|7995|20261218": "2026-12-14T09:55:40Z",
+    "new_show|ALUC|7996|20261218": "2026-12-14T09:55:40Z",
     "new_show|AMBH|122558|20261217": "2026-12-11T18:45:55Z",
     "new_show|AMBH|122726|20261218": "2026-12-11T07:55:41Z",
     "new_show|AMBH|122727|20261218": "2026-12-11T07:55:41Z",
@@ -68,6 +74,78 @@
   },
   "seats": {},
   "shows": {
+    "ALUC|7995|20261218": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "350.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "295.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526401",
+      "first_seen": "2026-12-14T09:55:40Z",
+      "format": "English DOLBY CINEMA 2D",
+      "last_seen": "2026-12-14T09:55:40Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7995",
+      "time": "12:55 PM",
+      "time_code": "1255",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7996|20261218": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "350.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "295.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "295.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "350.00",
+          "since": "2026-12-14T09:55:40Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526401",
+      "first_seen": "2026-12-14T09:55:40Z",
+      "format": "English DOLBY CINEMA 2D",
+      "last_seen": "2026-12-14T09:55:40Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7996",
+      "time": "11:10 PM",
+      "time_code": "2310",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
     "AMBH|122558|20261217": {
       "categories": {
         "GOLD": {
@@ -121,7 +199,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122572",
@@ -152,7 +230,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122677",
@@ -297,7 +375,7 @@
       "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259257",
@@ -318,7 +396,7 @@
       "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259260",
@@ -339,7 +417,7 @@
       "event_code": "ET00491771",
       "first_seen": "2026-12-13T07:35:37Z",
       "format": "English 2D",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259261",
@@ -360,7 +438,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259262",
@@ -381,7 +459,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259264",
@@ -402,7 +480,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:46:05Z",
+      "last_seen": "2026-12-14T09:55:40Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259266",
@@ -665,6 +743,16 @@
     }
   },
   "venues": {
+    "ALUC": {
+      "first_seen": "2026-12-14T09:55:40Z",
+      "name": "ALLU Cinemas: Kokapet",
+      "screens": {
+        "dolby cinema": {
+          "first_seen": "2026-12-14T09:55:40Z",
+          "label": "DOLBY CINEMA"
+        }
+      }
+    },
     "AMBH": {
       "first_seen": "2026-12-11T07:45:55Z",
       "name": "AMB Cinemas: Gachibowli",
