@@ -4,13 +4,13 @@
     "blocked_at": null,
     "failing_since": null,
     "heartbeat": "2026-12-14",
-    "last_ok": "2026-12-14T04:20:54Z"
+    "last_ok": "2026-12-14T04:25:51Z"
   },
   "ET00491771": {
     "blocked_alerted": false,
     "blocked_at": null,
-    "failing_since": "2026-12-14T04:20:54Z",
+    "failing_since": null,
     "heartbeat": "2026-12-14",
-    "last_ok": "2026-12-14T04:15:53Z"
+    "last_ok": "2026-12-14T04:25:51Z"
   }
 }
