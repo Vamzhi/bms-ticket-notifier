@@ -69,10 +69,10 @@
       "label": "Telugu 3D"
     }
   },
-  "last_run": "2026-12-14T09:40:52Z",
+  "last_run": "2026-12-14T09:46:05Z",
   "last_success": {
-    "20261217": "2026-12-14T09:31:12Z",
-    "20261218": "2026-12-14T09:40:52Z",
+    "20261217": "2026-12-14T09:46:05Z",
+    "20261218": "2026-12-14T09:46:05Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
   },
@@ -90,6 +90,7 @@
     "filling|AMBH|123729|20261217|GOLD:2>1": "2026-12-11T16:05:40Z",
     "filling|AMBH|123729|20261217|LOUNGERS:3>2": "2026-12-11T17:10:57Z",
     "filling|PRHN|259311|20261218|EXECUTIVE:2>1": "2026-12-13T08:21:00Z",
+    "new_screen|ALUC|dolby cinema": "2026-12-14T09:46:05Z",
     "new_screen|PRHN|pcx hdr by barco": "2026-12-11T18:40:51Z",
     "new_show|ACEV|27286|20261217": "2026-12-09T20:46:42Z",
     "new_show|ACEV|27287|20261217": "2026-12-09T20:46:42Z",
@@ -106,6 +107,10 @@
     "new_show|ALUC|7047|20261218": "2026-12-11T18:40:51Z",
     "new_show|ALUC|7050|20261218": "2026-12-11T18:40:51Z",
     "new_show|ALUC|7518|20261218": "2026-12-11T18:40:51Z",
+    "new_show|ALUC|7967|20261217,ALUC|7968|20261217,ALUC|7969|20261217,ALUC|7970|20261217": "2026-12-14T09:46:05Z",
+    "new_show|ALUC|7971|20261218": "2026-12-14T09:46:05Z",
+    "new_show|ALUC|7972|20261218": "2026-12-14T09:46:05Z",
+    "new_show|ALUC|7994|20261218": "2026-12-14T09:46:05Z",
     "new_show|AMBH|122559|20261218,AMBH|122560|20261218,AMBH|122561|20261218,AMBH|122562|20261218,AMBH|122597|20261218,AMBH|122598|20261218,AMBH|122678|20261218,AMBH|123130|20261218": "2026-12-11T18:40:51Z",
     "new_show|AMBH|123729|20261217": "2026-12-11T15:10:52Z",
     "new_show|AMBH|123732|20261217": "2026-12-11T16:01:28Z",
@@ -135,6 +140,258 @@
   },
   "seats": {},
   "shows": {
+    "ALUC|7967|20261217": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "1"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7967",
+      "time": "09:30 AM",
+      "time_code": "0930",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7968|20261217": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "1"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7968",
+      "time": "12:55 PM",
+      "time_code": "1255",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7969|20261217": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "1"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7969",
+      "time": "04:20 PM",
+      "time_code": "1620",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7970|20261217": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "1"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261217",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7970",
+      "time": "07:45 PM",
+      "time_code": "1945",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7971|20261218": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7971",
+      "time": "09:30 AM",
+      "time_code": "0930",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7972|20261218": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7972",
+      "time": "04:20 PM",
+      "time_code": "1620",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
+    "ALUC|7994|20261218": {
+      "categories": {
+        "DIRECTOR CHOICE": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        },
+        "GOLD.": {
+          "price": "395.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "3"
+        },
+        "PLATINUM": {
+          "price": "450.00",
+          "since": "2026-12-14T09:46:05Z",
+          "status": "0"
+        }
+      },
+      "date": "20261218",
+      "event_code": "ET00526336",
+      "first_seen": "2026-12-14T09:46:05Z",
+      "format": "English DOLBY CINEMA 3D",
+      "last_seen": "2026-12-14T09:46:05Z",
+      "missing_since": null,
+      "screen": "DOLBY CINEMA",
+      "session_id": "7994",
+      "time": "07:45 PM",
+      "time_code": "1945",
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC"
+    },
     "AMBH|122551|20261217": {
       "categories": {
         "GOLD": {
@@ -157,7 +414,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122551",
@@ -188,7 +445,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122553",
@@ -219,7 +476,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122554",
@@ -250,7 +507,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122559",
@@ -281,7 +538,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122560",
@@ -436,7 +693,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122678",
@@ -529,7 +786,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122929",
@@ -550,7 +807,7 @@
       "event_code": "ET00439706",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "VIP SCREEN",
       "session_id": "123913",
@@ -571,7 +828,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259256",
@@ -592,7 +849,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-13T07:35:37Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259258",
@@ -613,7 +870,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-13T07:35:37Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259259",
@@ -634,7 +891,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259272",
@@ -655,7 +912,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259273",
@@ -676,7 +933,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259274",
@@ -697,7 +954,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259275",
@@ -718,7 +975,7 @@
       "event_code": "ET00526306",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS-Infinity Vsn 3d",
-      "last_seen": "2026-12-14T09:31:12Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259276",
@@ -739,7 +996,7 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-11T18:40:51Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259309",
@@ -760,7 +1017,7 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-13T08:01:26Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259310",
@@ -781,7 +1038,7 @@
       "event_code": "ET00526396",
       "first_seen": "2026-12-13T08:01:26Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-14T09:40:52Z",
+      "last_seen": "2026-12-14T09:46:05Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259311",
@@ -890,6 +1147,10 @@
       "first_seen": "2026-12-11T18:31:13Z",
       "name": "ALLU Cinemas: Kokapet",
       "screens": {
+        "dolby cinema": {
+          "first_seen": "2026-12-14T09:46:05Z",
+          "label": "DOLBY CINEMA"
+        },
         "laser 4k atmos": {
           "first_seen": "2026-12-11T18:31:13Z",
           "label": "LASER 4K ATMOS"
