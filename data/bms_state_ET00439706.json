@@ -69,9 +69,9 @@
       "label": "Telugu 3D"
     }
   },
-  "last_run": "2026-12-14T10:15:51Z",
+  "last_run": "2026-12-14T10:25:42Z",
   "last_success": {
-    "20261217": "2026-12-14T10:10:55Z",
+    "20261217": "2026-12-14T10:25:42Z",
     "20261218": "2026-12-14T10:15:51Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
@@ -80,6 +80,7 @@
     "back|ACEV|27308|20261219|RECLINERS:0>1": "2026-12-09T20:57:09Z",
     "back|ACEV|27310|20261219|RECLINERS:0>1": "2026-12-09T20:57:09Z",
     "back|ACEV|27312|20261220|RECLINERS:0>1": "2026-12-09T20:52:06Z",
+    "back|ALUC|7970|20261217|GOLD.:0>1": "2026-12-14T10:25:42Z",
     "back|AMBH|122551|20261217|GOLD:0>1": "2026-12-13T13:25:44Z",
     "back|AMBH|122551|20261217|PLATINUM:0>2": "2026-12-13T07:35:37Z",
     "back|AMBH|122554|20261217|GOLD:0>1": "2026-12-14T04:45:53Z",
@@ -132,6 +133,8 @@
     "sold_out|ACEV|27310|20261219|RECLINERS:1>0": "2026-12-10T01:46:29Z",
     "sold_out|ACEV|27312|20261220|RECLINERS:1>0": "2026-12-09T20:54:37Z",
     "sold_out|ACEV|27313|20261220|RECLINERS:1>0": "2026-12-10T01:46:29Z",
+    "sold_out|ALUC|7967|20261217|GOLD.:1>0": "2026-12-14T10:25:42Z",
+    "sold_out|ALUC|7968|20261217|GOLD.:1>0": "2026-12-14T10:25:42Z",
     "sold_out|ALUC|7969|20261217|GOLD.:1>0": "2026-12-14T10:10:55Z",
     "sold_out|ALUC|7970|20261217|GOLD.:1>0": "2026-12-14T10:10:55Z",
     "sold_out|AMBH|122551|20261217|GOLD:1>0": "2026-12-13T14:25:47Z",
@@ -162,8 +165,8 @@
         },
         "GOLD.": {
           "price": "395.00",
-          "since": "2026-12-14T09:46:05Z",
-          "status": "1"
+          "since": "2026-12-14T10:25:42Z",
+          "status": "0"
         },
         "PLATINUM": {
           "price": "450.00",
@@ -175,7 +178,7 @@
       "event_code": "ET00526336",
       "first_seen": "2026-12-14T09:46:05Z",
       "format": "English DOLBY CINEMA 3D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "DOLBY CINEMA",
       "session_id": "7967",
@@ -198,8 +201,8 @@
         },
         "GOLD.": {
           "price": "395.00",
-          "since": "2026-12-14T09:46:05Z",
-          "status": "1"
+          "since": "2026-12-14T10:25:42Z",
+          "status": "0"
         },
         "PLATINUM": {
           "price": "450.00",
@@ -211,7 +214,7 @@
       "event_code": "ET00526336",
       "first_seen": "2026-12-14T09:46:05Z",
       "format": "English DOLBY CINEMA 3D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "DOLBY CINEMA",
       "session_id": "7968",
@@ -247,7 +250,7 @@
       "event_code": "ET00526336",
       "first_seen": "2026-12-14T09:46:05Z",
       "format": "English DOLBY CINEMA 3D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "DOLBY CINEMA",
       "session_id": "7969",
@@ -270,8 +273,8 @@
         },
         "GOLD.": {
           "price": "395.00",
-          "since": "2026-12-14T10:10:55Z",
-          "status": "0"
+          "since": "2026-12-14T10:25:42Z",
+          "status": "1"
         },
         "PLATINUM": {
           "price": "450.00",
@@ -283,7 +286,7 @@
       "event_code": "ET00526336",
       "first_seen": "2026-12-14T09:46:05Z",
       "format": "English DOLBY CINEMA 3D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "DOLBY CINEMA",
       "session_id": "7970",
@@ -422,7 +425,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122551",
@@ -453,7 +456,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122553",
@@ -484,7 +487,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122554",
@@ -794,7 +797,7 @@
       "event_code": "ET00526287",
       "first_seen": "2026-12-11T18:31:13Z",
       "format": "English MS INFVSN 2D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122929",
@@ -815,7 +818,7 @@
       "event_code": "ET00439706",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-14T10:10:55Z",
+      "last_seen": "2026-12-14T10:25:42Z",
       "missing_since": null,
       "screen": "VIP SCREEN",
       "session_id": "123913",
