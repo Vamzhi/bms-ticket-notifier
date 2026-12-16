@@ -37,10 +37,10 @@
       "label": "English EPIQ"
     }
   },
-  "last_run": "2026-12-15T11:49:40Z",
+  "last_run": "2026-12-16T23:00:00Z",
   "last_success": {
     "20261217": "2026-12-15T11:49:40Z",
-    "20261218": "2026-12-15T11:49:40Z",
+    "20261218": "2026-12-16T23:00:00Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
   },
@@ -161,7 +161,7 @@
       "event_code": "ET00526401",
       "first_seen": "2026-12-14T09:55:40Z",
       "format": "English DOLBY CINEMA 2D",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "DOLBY CINEMA",
       "session_id": "7995",
@@ -197,7 +197,7 @@
       "event_code": "ET00526401",
       "first_seen": "2026-12-14T09:55:40Z",
       "format": "English DOLBY CINEMA 2D",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "DOLBY CINEMA",
       "session_id": "7996",
@@ -259,7 +259,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122572",
@@ -290,7 +290,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "HDR BY BARCO",
       "session_id": "122677",
@@ -435,7 +435,7 @@
       "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259257",
@@ -456,7 +456,7 @@
       "event_code": "ET00491771",
       "first_seen": "2026-12-09T19:22:06Z",
       "format": "English 2D",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "PCX Screen",
       "session_id": "259260",
@@ -478,7 +478,7 @@
       "first_seen": "2026-12-13T07:35:37Z",
       "format": "English 2D",
       "last_seen": "2026-12-15T11:49:40Z",
-      "missing_since": null,
+      "missing_since": "2026-12-16T23:00:00Z",
       "screen": "PCX Screen",
       "session_id": "259261",
       "time": "11:35 PM",
@@ -498,7 +498,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259262",
@@ -519,7 +519,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259264",
@@ -540,7 +540,7 @@
       "event_code": "ET00526390",
       "first_seen": "2026-12-11T18:35:47Z",
       "format": "English HDR By Barco",
-      "last_seen": "2026-12-15T11:49:40Z",
+      "last_seen": "2026-12-16T23:00:00Z",
       "missing_since": null,
       "screen": "PCX HDR by BARCO",
       "session_id": "259266",
@@ -714,90 +714,6 @@
       "session_id": "259422",
       "time": "08:20 PM",
       "time_code": "2020",
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN"
-    },
-    "PRHN|259425|20261219": {
-      "categories": {
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-09T19:59:18Z",
-          "status": "1"
-        }
-      },
-      "date": "20261219",
-      "event_code": "ET00491771",
-      "first_seen": "2026-12-09T19:59:18Z",
-      "format": "English 2D",
-      "last_seen": "2026-12-11T18:55:39Z",
-      "missing_since": "2026-12-12T14:29:19Z",
-      "screen": "PCX Screen",
-      "session_id": "259425",
-      "time": "11:05 AM",
-      "time_code": "1105",
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN"
-    },
-    "PRHN|259427|20261219": {
-      "categories": {
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-09T19:59:18Z",
-          "status": "1"
-        }
-      },
-      "date": "20261219",
-      "event_code": "ET00491771",
-      "first_seen": "2026-12-09T19:59:18Z",
-      "format": "English 2D",
-      "last_seen": "2026-12-11T18:55:39Z",
-      "missing_since": "2026-12-12T14:29:19Z",
-      "screen": "PCX Screen",
-      "session_id": "259427",
-      "time": "05:20 PM",
-      "time_code": "1720",
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN"
-    },
-    "PRHN|259431|20261220": {
-      "categories": {
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-09T19:59:18Z",
-          "status": "1"
-        }
-      },
-      "date": "20261220",
-      "event_code": "ET00491771",
-      "first_seen": "2026-12-09T19:59:18Z",
-      "format": "English 2D",
-      "last_seen": "2026-12-11T18:55:39Z",
-      "missing_since": "2026-12-12T14:29:19Z",
-      "screen": "PCX Screen",
-      "session_id": "259431",
-      "time": "11:05 AM",
-      "time_code": "1105",
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN"
-    },
-    "PRHN|259433|20261220": {
-      "categories": {
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-09T19:59:18Z",
-          "status": "1"
-        }
-      },
-      "date": "20261220",
-      "event_code": "ET00491771",
-      "first_seen": "2026-12-09T19:59:18Z",
-      "format": "English 2D",
-      "last_seen": "2026-12-11T18:55:39Z",
-      "missing_since": "2026-12-12T14:29:19Z",
-      "screen": "PCX Screen",
-      "session_id": "259433",
-      "time": "05:20 PM",
-      "time_code": "1720",
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN"
     }
