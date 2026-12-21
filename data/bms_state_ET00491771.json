@@ -37,9 +37,9 @@
       "label": "English EPIQ"
     }
   },
-  "last_run": "2026-12-20T19:27:31Z",
+  "last_run": "2026-12-21T07:47:36Z",
   "last_success": {
-    "20261217": "2026-12-20T03:43:05Z",
+    "20261217": "2026-12-21T07:47:36Z",
     "20261218": "2026-12-20T19:27:31Z",
     "20261219": "2026-12-12T14:35:39Z",
     "20261220": "2026-12-12T14:35:39Z"
@@ -81,42 +81,6 @@
   },
   "seats": {},
   "shows": {
-    "ALUC|7710|20261217": {
-      "categories": {
-        "DIRECTOR CHOICE": {
-          "price": "350.00",
-          "since": "2026-12-14T10:05:46Z",
-          "status": "0"
-        },
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-15T06:10:53Z",
-          "status": "0"
-        },
-        "GOLD.": {
-          "price": "295.00",
-          "since": "2026-12-14T17:20:50Z",
-          "status": "1"
-        },
-        "PLATINUM": {
-          "price": "350.00",
-          "since": "2026-12-14T10:05:46Z",
-          "status": "0"
-        }
-      },
-      "date": "20261217",
-      "event_code": "ET00526401",
-      "first_seen": "2026-12-14T10:05:46Z",
-      "format": "English DOLBY CINEMA 2D",
-      "last_seen": "2026-12-17T03:07:36Z",
-      "missing_since": "2026-12-17T23:47:07Z",
-      "screen": "DOLBY CINEMA",
-      "session_id": "7710",
-      "time": "11:15 PM",
-      "time_code": "2315",
-      "venue": "ALLU Cinemas: Kokapet",
-      "venue_code": "ALUC"
-    },
     "ALUC|7995|20261218": {
       "categories": {
         "DIRECTOR CHOICE": {
@@ -188,37 +152,6 @@
       "time_code": "2310",
       "venue": "ALLU Cinemas: Kokapet",
       "venue_code": "ALUC"
-    },
-    "AMBH|122558|20261217": {
-      "categories": {
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-14T09:25:40Z",
-          "status": "0"
-        },
-        "LOUNGERS": {
-          "price": "295.00",
-          "since": "2026-12-13T05:50:51Z",
-          "status": "0"
-        },
-        "PLATINUM": {
-          "price": "350.00",
-          "since": "2026-12-11T18:45:55Z",
-          "status": "0"
-        }
-      },
-      "date": "20261217",
-      "event_code": "ET00526390",
-      "first_seen": "2026-12-11T18:45:55Z",
-      "format": "English HDR By Barco",
-      "last_seen": "2026-12-17T03:07:36Z",
-      "missing_since": "2026-12-17T23:47:07Z",
-      "screen": "HDR BY BARCO",
-      "session_id": "122558",
-      "time": "10:50 PM",
-      "time_code": "2250",
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH"
     },
     "AMBH|122572|20261218": {
       "categories": {
@@ -527,48 +460,6 @@
       "missing_since": "2026-12-18T15:28:24Z",
       "screen": "PCX HDR by BARCO",
       "session_id": "259266",
-      "time": "08:20 PM",
-      "time_code": "2020",
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN"
-    },
-    "PRHN|259268|20261217": {
-      "categories": {
-        "EXECUTIVE": {
-          "price": "295.00",
-          "since": "2026-12-15T06:25:48Z",
-          "status": "0"
-        }
-      },
-      "date": "20261217",
-      "event_code": "ET00526390",
-      "first_seen": "2026-12-11T18:45:55Z",
-      "format": "English HDR By Barco",
-      "last_seen": "2026-12-17T03:07:36Z",
-      "missing_since": "2026-12-17T23:47:07Z",
-      "screen": "PCX HDR by BARCO",
-      "session_id": "259268",
-      "time": "06:00 PM",
-      "time_code": "1800",
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN"
-    },
-    "PRHN|259271|20261217": {
-      "categories": {
-        "GOLD": {
-          "price": "295.00",
-          "since": "2026-12-14T14:20:56Z",
-          "status": "0"
-        }
-      },
-      "date": "20261217",
-      "event_code": "ET00491771",
-      "first_seen": "2026-12-09T19:22:06Z",
-      "format": "English 2D",
-      "last_seen": "2026-12-17T03:07:36Z",
-      "missing_since": "2026-12-17T23:47:07Z",
-      "screen": "PCX Screen",
-      "session_id": "259271",
       "time": "08:20 PM",
       "time_code": "2020",
       "venue": "Prasads Multiplex: Hyderabad",
