@@ -1,16 +1,16 @@
 {
   "ET00439706": {
-    "blocked_alerted": true,
-    "blocked_at": "2026-12-23T10:11:58Z",
-    "failing_since": "2026-12-23T03:15:13Z",
-    "heartbeat": "2026-12-22",
-    "last_ok": "2026-12-22T23:01:42Z"
+    "blocked_alerted": false,
+    "blocked_at": null,
+    "failing_since": null,
+    "heartbeat": "2026-12-23",
+    "last_ok": "2026-12-23T17:15:46Z"
   },
   "ET00491771": {
     "blocked_alerted": false,
     "blocked_at": null,
-    "failing_since": "2026-12-23T10:11:58Z",
-    "heartbeat": "2026-12-22",
-    "last_ok": "2026-12-23T03:15:13Z"
+    "failing_since": null,
+    "heartbeat": "2026-12-23",
+    "last_ok": "2026-12-23T17:15:46Z"
   }
 }
